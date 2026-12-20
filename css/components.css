@@ -3,134 +3,330 @@
    Reusable UI elements, animations and interactive states.
    ========================================================================== */
 
-.hero-overlay {
-  background: linear-gradient(
-    to bottom,
-    rgba(13, 5, 0, 0.18) 0%,
-    rgba(13, 5, 0, 0.05) 28%,
-    rgba(13, 5, 0, 0.55) 62%,
-    rgba(13, 5, 0, 0.98) 100%
-  );
-}
-
-/* Static Google rating band. The score is maintained in the HTML; the entire
-   component links to Google so visitors can inspect the current details. */
-.google-rating-strip {
-  position: relative;
-  z-index: 1;
-  padding-block: 0;
-  background: var(--brand-surface);
-  border-block: 1px solid rgba(192, 94, 53, 0.24);
-}
-
-.google-rating-strip__link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.25rem, 4vw, 3.75rem);
-  width: min(100%, 68rem);
-  min-height: 5.5rem;
-  margin-inline: auto;
-  padding: 0.9rem 2rem;
-  color: var(--brand-cream);
-  text-decoration: none;
+/* Navigation */
+#navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: var(--brand-dark);
   transition: background-color .25s ease;
 }
 
-.google-rating-strip__link:hover {
-  background: rgba(192, 94, 53, 0.055);
+.home-page #navbar:not(.scrolled, .mobile-menu-open) {
+  background: transparent;
 }
 
-.google-rating-strip__link:focus-visible {
-  outline: 2px solid var(--brand-gold-light);
-  outline-offset: -4px;
-}
-
-.google-rating-strip__source {
-  display: flex;
-  flex-direction: column;
-  gap: 0.08rem;
-  line-height: 1.1;
-}
-
-.google-rating-strip__eyebrow {
-  color: var(--brand-gold-light);
-  font-family: Jost, sans-serif;
-  font-size: 0.61rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-.google-rating-strip__label {
-  color: var(--brand-muted);
-  font-family: Jost, sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-}
-
-.google-rating-strip__rating {
-  display: flex;
+.nav-inner {
+  position: relative;
+  height: var(--nav-height);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 0.65rem;
-  white-space: nowrap;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.google-rating-strip__rating strong {
+.wordmark {
+  position: relative;
+  justify-self: start;
+  display: inline-block;
   color: var(--brand-cream);
-  font-family: "Bodoni Moda", serif;
-  font-size: clamp(1.75rem, 2.1vw, 2.2rem);
+  font: italic 600 clamp(2.2rem, 3.45vw, 3.15rem)/1 "Bodoni Moda", Georgia, serif;
+  font-variation-settings: "opsz" 15;
+  padding-inline-end: .09em;
+  letter-spacing: -.085em;
+  transform: rotate(-5deg);
+}
+
+.wordmark::after {
+  content: "";
+  position: absolute;
+  inset: 99% -3% auto -3%;
+  height: .16em;
+  border-top: .075em solid #ff542f;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+
+.nav-links {
+  grid-area: 1 / 2;
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  font-size: clamp(.8rem, 1.08vw, .98rem);
   font-weight: 500;
-  line-height: 1;
 }
 
-.google-rating-strip__stars {
+.nav-links a {
+  position: relative;
+  padding-block: .6rem;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .35rem;
+  height: 2px;
+  background: #ff603e;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .24s ease;
+}
+
+.nav-links a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.button, .menu-download {
   display: inline-flex;
   align-items: center;
-  gap: 0.14rem;
-  color: var(--brand-gold-light);
+  justify-content: center;
+  gap: .6rem;
+  min-height: 46px;
+  padding: .8rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--brand-red);
+  color: white;
+  font-size: clamp(.87rem, 1.1vw, 1rem);
+  font-weight: 500;
+  line-height: 1.25;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-.google-rating-strip__stars svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  fill: currentColor;
+.button:hover {
+  background-color: #b52e15;
 }
 
-.google-rating-strip__star-outline {
-  fill: transparent;
-  stroke: currentColor;
-  stroke-width: 1.4;
+.button:active, .menu-download:active {
+  transform: scale(.98);
 }
 
-.google-rating-strip__out-of {
-  color: var(--brand-muted);
-  font-family: Jost, sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.05em;
-}
-
-.google-rating-strip__cta {
-  display: inline-flex;
-  align-items: center;
+.button-order {
+  grid-area: 1 / 3;
   justify-self: end;
-  gap: 0.6rem;
-  color: var(--brand-gold-light);
-  font-family: Jost, sans-serif;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  padding: .68rem 1.4rem;
+}
+
+.button-order svg {
+  width: 1.12em;
+  height: 1.12em;
+  stroke-width: 1.8;
+}
+
+/* The oven and the pizza frame the title, even when only the poster loads. */
+.hero-media, .hero-media::after, .hero-video {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media {
+  z-index: -1;
+}
+
+.hero-media img, .hero-video {
+  object-position: 35% 54%;
+  transform: scale(1.18);
+  transform-origin: 50% 32%;
+}
+
+.hero-media::after {
+  content: "";
+  background:
+    linear-gradient(180deg, rgb(8 6 4 / 72%), transparent 30%, transparent 73%, rgb(10 6 3 / 90%) 100%),
+    radial-gradient(ellipse 52% 54% at 50% 40%, rgb(13 7 3 / 48%) 5%, rgb(9 6 4 / 4%) 95%);
+}
+
+.hero-kicker, .eyebrow {
   text-transform: uppercase;
+  font-size: clamp(.67rem, .9vw, .86rem);
+  font-weight: 500;
+  letter-spacing: .22em;
 }
 
-.google-rating-strip__cta svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  transition: transform .25s ease;
+.hero-kicker {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: clamp(.5rem, 1.8svh, 1.25rem);
 }
 
-.google-rating-strip__link:hover .google-rating-strip__cta svg {
-  transform: translateX(0.2rem);
+.hero-kicker span:first-child {
+  text-align: right;
+}
+
+.hero-kicker span:last-child {
+  text-align: left;
+}
+
+.oven-mark {
+  width: clamp(3rem, 5vw, 4.8rem);
+  color: #ff7043;
+}
+
+#hero-title {
+  font: 700 min(13.5vw, 17.6svh, 13rem)/.97 "Bodoni Moda", Georgia, serif;
+  font-variation-settings: "opsz" 44;
+  letter-spacing: -.036em;
+}
+
+#hero-title em {
+  display: block;
+  font-size: .68em;
+  font-weight: 400;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -.042em;
+  -webkit-text-stroke: .005em;
+}
+
+.button-menu {
+  margin-top: clamp(2rem, 5.4svh, 4.3rem);
+  padding: .95em 1.75em;
+  gap: 1.25em;
+  background: var(--brand-cream);
+  color: var(--brand-dark);
+  font-size: clamp(.95rem, 1.3vw, 1.18rem);
+  font-weight: 600;
+}
+
+.button-menu:hover, .menu-download:hover {
+  background: var(--brand-red);
+  color: white;
+}
+
+.hero-info {
+  font-size: clamp(.77rem, 1.04vw, .96rem);
+}
+
+.hero-info a {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  min-height: 44px;
+  transition: color .2s ease;
+}
+
+.hero-info a:hover, .text-link:hover {
+  color: var(--brand-gold-light);
+}
+
+.hero-rating {
+  margin-left: auto;
+}
+
+.hero-rating strong {
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+/* Manually maintained rating. The fifth star is 40% filled. */
+.rating-stars {
+  font: 1.1em/1 Arial, sans-serif;
+  letter-spacing: .08em;
+  background: linear-gradient(90deg, #ffae5d 88%, #ac9984 88%);
+  background-clip: text;
+  color: transparent;
+}
+
+.media-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 245 227 / 56%);
+  color: var(--brand-cream);
+  background: rgb(18 15 12 / 25%);
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.media-toggle:hover, .back-to-top-btn:hover {
+  background-color: var(--brand-cream);
+  color: var(--brand-dark);
+}
+
+.media-toggle.is-playing .play-icon,
+.media-toggle:not(.is-playing) .pause-icon {
+  display: none;
+}
+
+/* Home sections */
+.section-heading {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 4vw, 3.6rem);
+}
+
+.eyebrow {
+  color: var(--brand-gold);
+  margin-bottom: .85rem;
+}
+
+.section-heading h2, .signature-copy h2, .menu-page-heading h1 {
+  font: 700 clamp(2rem, 5vw, 4.9rem)/1.12 "Bodoni Moda", Georgia, serif;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -.035em;
+}
+
+.signature-copy h2 {
+  font-size: clamp(3rem, 6vw, 6.4rem);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.signature-copy h2 + p, .gallery-intro {
+  max-width: 46ch;
+  margin-top: 1.1rem;
+  font-size: clamp(.9rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--brand-muted);
+  text-wrap: pretty;
+}
+
+.dish-price {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  font-size: .83rem;
+  color: var(--brand-muted);
+}
+
+.dish-price span {
+  border-left: 1px solid var(--hairline);
+  padding-left: 1rem;
+  color: var(--brand-cream);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.signature-media .video-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  background-color: rgb(18 15 12 / 68%);
+}
+
+.signature-media .video-toggle:hover {
+  background-color: var(--brand-cream);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  margin-top: 1.2rem;
+  min-height: 44px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--brand-gold);
+  transition: color .2s ease;
+}
+
+.gallery-intro {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 @keyframes fadeInUp {
@@ -148,18 +344,6 @@
 .fade-up {
   opacity: 0;
   animation: fadeInUp 0.9s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-.delay-1 {
-  animation-delay: .15s;
-}
-
-.delay-2 {
-  animation-delay: .35s;
-}
-
-.delay-3 {
-  animation-delay: .55s;
 }
 
 /* Scroll-driven reveal.
@@ -194,29 +378,11 @@
     will-change: opacity, transform;
   }
 
-  section > div > .text-center.reveal,
-  section > .text-center.reveal {
-    animation-range: entry 0% entry 18%;
-  }
-
-  .gallery-item.reveal {
-    animation-range: entry 0% entry 20%;
-  }
-
-  .highlights-bar-grid > .reveal:nth-child(2) {
-    animation-range: entry 4% entry 24%;
-  }
-
-  .highlights-bar-grid > .reveal:nth-child(3) {
-    animation-range: entry 8% entry 28%;
-  }
-
   /* Large structural containers previously stayed in a half-finished animation
      for too long on mobile. Their content is now always sharp and readable;
      smaller headings, labels and CTAs still receive the reveal effect. */
   #menu .tab-content > .grid.reveal,
-  #gallery .gallery-mobile-carousel.reveal,
-  #contact .contact-location-col.reveal,
+  #contact .contact-map-col.reveal,
   #contact .contact-info-col.reveal {
     opacity: 1;
     transform: none;
@@ -225,26 +391,74 @@
   }
 }
 
-#navbar {
-  transition: background-color .35s ease, box-shadow .35s ease;
+/* The kitchen, the food and the neighbourhood. */
+.story-section {
+  padding-block: clamp(3rem, 7vw, 7rem);
 }
 
-#navbar.scrolled {
-  background-color: rgba(13, 5, 0, .96);
-  box-shadow: 0 1px 40px rgba(0, 0, 0, .55);
-  backdrop-filter: blur(12px);
+.story-section:nth-child(odd) {
+  background: var(--brand-surface);
 }
 
-.gold-line {
-  width: 48px;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--brand-gold), transparent);
-  margin: 0 auto;
+.story-intro {
+  padding-top: calc(var(--nav-height) + 2rem);
 }
 
-.tab-btn.active {
-  color: var(--brand-gold);
-  border-bottom-color: var(--brand-gold);
+.story-section .page-width {
+  max-width: 72rem;
+}
+
+.story-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.story-pair img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: .4rem;
+}
+
+.story-intro img {
+  aspect-ratio: 1;
+}
+
+.story-section :is(h1, h2) {
+  font: 700 clamp(1.95rem, 4vw, 3.65rem)/1.1 "Bodoni Moda", Georgia, serif;
+}
+
+.story-section h1 em {
+  display: block;
+  font-weight: 400;
+}
+
+.story-pair p:not(.eyebrow) {
+  margin-top: 1.15rem;
+  color: var(--brand-muted);
+  font-size: clamp(.9rem, 1.4vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.story-section .story-faq {
+  max-width: 46rem;
+}
+
+.tab-btn {
+  color: var(--brand-muted);
+  font-size: .67rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .8rem .35rem;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.tab-btn:is(:hover, .active) {
+  color: var(--brand-dark);
+  background: var(--brand-cream);
 }
 
 .tab-btn:focus-visible {
@@ -252,18 +466,15 @@
   outline-offset: -3px;
 }
 
-.tab-content {
-  transition: opacity .3s ease, transform .3s ease;
+/* Leave room for prices alongside long compound nouns, even on narrow screens. */
+:is(.tab-content, .menu-category) p {
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Dedicated menu: all dishes stay visible, searchable and readable without JS. */
-.menu-page #navbar {
-  background-color: var(--brand-dark);
-}
-
 .menu-page-content {
-  padding-top: 8.5rem;
-  padding-bottom: 5rem;
+  padding: calc(var(--nav-height) + 2rem) var(--page-gutter) 5rem;
 }
 
 .menu-breadcrumb {
@@ -276,34 +487,20 @@
 }
 
 .menu-page-heading {
-  margin-bottom: 2.5rem;
-}
-
-.menu-page :is(h1, h2, h3, h4, h5, h6) {
   text-align: center;
+  margin-bottom: 1.8rem;
 }
 
-.menu-page-hero-layout {
-  display: grid;
-  /* Hero media: 1.5 times the previous 28% column width. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
-  align-items: center;
-  gap: 2rem;
-}
-
-.menu-page-intro {
-  max-width: 62ch;
-  color: var(--brand-cream);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.menu-page-location,
 .menu-page-note {
-  margin-top: 0.85rem;
+  margin-top: 1rem;
   color: var(--brand-muted);
-  font-size: 0.75rem;
-  line-height: 1.65;
+  font-size: .83rem;
+}
+
+.menu-category h2 {
+  text-align: center;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  line-height: 1.15;
 }
 
 .menu-page .menu-subheading {
@@ -325,51 +522,17 @@
   background-color: rgb(192 94 53 / 25%);
 }
 
-.menu-page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem 1.5rem;
-  margin-top: 1.5rem;
-}
-
 .menu-download {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--brand-gold);
-  background: var(--brand-gold);
+  margin-top: 1.2rem;
+  background: var(--brand-cream);
   color: var(--brand-dark);
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.4;
-  transition: background-color 200ms ease;
-}
-
-.menu-page-note {
-  text-align: left;
-}
-
-.menu-download:hover {
-  background: var(--brand-gold-light);
+  font-size: .83rem;
+  padding: .6rem 1.15rem;
 }
 
 .menu-download svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex-shrink: 0;
-}
-
-.menu-order {
-  padding-block: 0.6rem;
-  color: var(--brand-cream);
-  font-size: 0.8rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
+  width: 1.25em;
+  height: 1.25em;
 }
 
 .menu-categories {
@@ -397,29 +560,14 @@
   text-decoration-color: currentColor;
 }
 
-.menu-page a:focus-visible,
-.menu-download:focus-visible {
+.menu-page a:focus-visible {
   outline: 2px solid var(--brand-gold-light);
   outline-offset: 4px;
 }
 
-.menu-page #navbar a[aria-current="page"] {
-  color: var(--brand-gold-light);
-  text-decoration: underline;
-  text-underline-offset: 0.4rem;
-}
-
 .menu-category {
   margin-top: 3rem;
-  scroll-margin-top: 6rem;
-}
-
-.menu-page .text-brand-muted\/70,
-.menu-page .text-brand-muted\/50,
-.menu-page .text-brand-gold\/50,
-.menu-page .menu-category [class*="text-brand-muted/"],
-.menu-page .menu-category [class*="text-brand-gold/"] {
-  color: var(--brand-muted);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
 .menu-page .menu-category p.text-\[11px\] {
@@ -440,9 +588,8 @@
   .menu-page #navbar,
   .menu-page footer,
   .menu-page [role="dialog"],
-  .menu-page .menu-page-actions,
+  .menu-page .menu-download,
   .menu-page .menu-categories,
-  .menu-page .mobile-cta-fab,
   .menu-page .back-to-top-btn {
     display: none !important;
   }
@@ -454,12 +601,6 @@
   .menu-category {
     break-inside: auto;
   }
-}
-
-.tab-content.tab-fading-out {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
 }
 
 @keyframes tabFadeIn {
@@ -474,8 +615,59 @@
   }
 }
 
-.tab-content.tab-entering {
-  animation: tabFadeIn .9s cubic-bezier(.16, 1, .3, 1);
+.tab-content:not([hidden]) {
+  animation: tabFadeIn .28s cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Footer links can open the same documents even if JavaScript is unavailable. */
+.legal-dialog:not([hidden]):target,
+.legal-dialog:not([hidden]):has(:target) {
+  display: flex;
+}
+
+.legal-dialog h2 {
+  font-size: clamp(1.45rem, 5.7vw, 2rem);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.legal-copy {
+  font-size: .9rem;
+  color: var(--brand-muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.legal-copy > * + * {
+  margin-top: 1.45rem;
+}
+
+.legal-copy h3 {
+  color: var(--brand-cream);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin-bottom: .45rem;
+}
+
+.legal-copy p + p {
+  margin-top: .6rem;
+}
+
+.legal-copy a {
+  color: var(--brand-gold-light);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.legal-copy a:hover {
+  color: var(--brand-cream);
+}
+
+.legal-objection {
+  border-inline-start: 2px solid var(--brand-gold);
+  padding-inline-start: 1rem;
 }
 
 #modal-impressum-close:focus-visible,
@@ -484,49 +676,15 @@
   outline-offset: 4px;
 }
 
-.gallery-item {
-  overflow: hidden;
-  position: relative;
-}
-
-.gallery-item img {
-  transition: transform .65s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.07);
-}
-
-.gallery-item::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 55px 18px rgba(13, 5, 0, 0.72);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.img-vignette {
-  position: relative;
-  overflow: hidden;
-}
-
-.img-vignette::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 60px 20px rgba(13, 5, 0, 0.68);
-  pointer-events: none;
-}
-
-/* Contact location and opening hours. */
+/* Contact: map-led layout (replaced the former three-card grid). */
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
 }
 
-.contact-location-photo {
+.contact-map {
+  display: block;
   position: relative;
   margin: 0;
   border-radius: 0.55rem;
@@ -535,65 +693,24 @@
   box-shadow:
     0 24px 54px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 224, 186, 0.06);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: var(--brand-surface);
 }
 
-.contact-location-photo img {
+.contact-map img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.contact-directions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.2rem;
-  margin-top: 0.75rem;
-}
-
-.contact-directions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--brand-gold-light);
-  font-size: 0.7rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.contact-directions a:hover {
-  color: var(--brand-cream);
-}
-
-.contact-directions a:focus-visible {
-  outline: 2px solid var(--brand-gold-light);
-  outline-offset: 4px;
-}
-
-@media (scripting: none) {
-  #modal-datenschutz:target {
-    display: block;
-    position: static;
-    scroll-margin-top: 5rem;
-  }
-
-  #modal-datenschutz:target > .relative {
-    max-height: none;
-    margin-inline: auto;
-    overflow: visible;
-  }
-
-  #modal-datenschutz-backdrop,
-  #modal-datenschutz-close {
-    display: none;
-  }
 }
 
 .contact-info-col {
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
+  gap: 1.8rem;
+}
+
+.contact-order-cta {
+  margin-top: 1.25rem;
 }
 
 @media (min-width: 1024px) {
@@ -602,34 +719,9 @@
     gap: 3.25rem;
     align-items: start;
   }
-}
 
-@media (min-width: 768px) {
-  #contact .mt-12 a {
-    transform: translateZ(0);
-    box-shadow:
-      0 16px 34px rgba(0, 0, 0, 0.26),
-      0 8px 18px rgba(220, 38, 38, 0.18);
-  }
-
-  #contact .mt-12 a:hover,
-  #contact .mt-12 a:focus-visible {
-    transform: translateY(-3px) scale(1.006);
-    box-shadow:
-      0 22px 44px rgba(0, 0, 0, 0.34),
-      0 10px 24px rgba(220, 38, 38, 0.24);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  #contact .grid > div.reveal,
-  #contact .grid > div.reveal:hover,
-  #contact .mt-12 a,
-  #contact .mt-12 a:hover {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
+  .contact-map-col {
+    grid-area: 1 / 1;
   }
 }
 
@@ -641,486 +733,67 @@
     rgba(13, 5, 0, 0.56);
 }
 
-@keyframes brand-cta-flow {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes brand-cta-glow {
-  0%,
-  100% {
-    opacity: 0.38;
-    transform: scale(0.96);
-  }
-
-  50% {
-    opacity: 0.66;
-    transform: scale(1.035);
-  }
-}
-
-@keyframes brand-cta-highlight {
-  0%,
-  62% {
-    background-position: 165% 0;
-  }
-
-  100% {
-    background-position: -65% 0;
-  }
-}
-
-/* Animated corporate CTA treatment.
-   Intentionally limited to the mobile telephone button and the contact
-   “Jetzt Bestellen” button. Text and icons remain sharp; only the glow layer
-   behind each button uses blur. */
-.mobile-cta-fab,
-#contact .contact-order-cta {
-  isolation: isolate;
-  color: #fff !important;
-  background-image: linear-gradient(
-    112deg,
-    #7F1D1D 0%,
-    #991B1B 22%,
-    #B91C1C 44%,
-    var(--brand-red) 66%,
-    #EF4444 82%,
-    #B91C1C 100%
-  ) !important;
-  background-size: 280% 100% !important;
-  background-position: 0% 50%;
-  box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.34),
-    0 9px 24px rgba(220, 38, 38, 0.34),
-    0 0 24px rgba(185, 28, 28, 0.28);
-  animation: brand-cta-flow 7.5s ease-in-out infinite;
-}
-
-.mobile-cta-fab::before,
-#contact .contact-order-cta::before {
-  content: '';
-  position: absolute;
-  inset: -0.38rem;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: linear-gradient(
-    112deg,
-    #7F1D1D 0%,
-    #991B1B 24%,
-    #B91C1C 48%,
-    var(--brand-red) 68%,
-    #EF4444 84%,
-    #B91C1C 100%
-  );
-  background-size: 280% 100%;
-  filter: blur(0.72rem);
-  animation:
-    brand-cta-flow 7.5s ease-in-out infinite,
-    brand-cta-glow 3.8s ease-in-out infinite;
-}
-
-.mobile-cta-fab::after,
-#contact .contact-order-cta::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: linear-gradient(
-    106deg,
-    transparent 30%,
-    rgba(254, 242, 242, 0) 40%,
-    rgba(254, 242, 242, 0.62) 49%,
-    rgba(254, 242, 242, 0.10) 54%,
-    transparent 64%
-  );
-  background-size: 240% 100%;
-  background-position: 165% 0;
-  animation: brand-cta-highlight 5.8s ease-in-out infinite;
-}
-
-.mobile-cta-fab {
-  position: fixed;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  right: 1.25rem;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  overflow: visible;
-  border: 1px solid rgba(254, 242, 242, 0.16);
-  border-radius: 50%;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-
-.mobile-cta-fab:focus-visible {
-  outline: 2px solid var(--brand-cream);
-  outline-offset: 4px;
-}
-
-.mobile-cta-fab:active {
-  transform: scale(0.93);
-}
-
-.mobile-cta-fab svg {
-  position: relative;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
-}
-
-/* ==========================================================================
-   Video presentation
-   Desktop default: videos are visible, cover their containers and stay behind
-   text layers. Poster fallback is applied by JavaScript if playback fails.
-   ========================================================================== */
-
 .site-video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background-color: var(--brand-dark);
-}
-
-.hero-video {
-  object-position: center center;
-  background-color: transparent;
-}
-
-.signature-video {
-  object-position: center center;
 }
 
 .site-video.is-video-fallback {
   opacity: 0;
 }
 
-
-@keyframes backToTopArrowRise {
-  0%, 100% {
-    transform: translateY(0);
-    opacity: 0.88;
-  }
-
-  45% {
-    transform: translateY(-0.34rem);
-    opacity: 1;
-  }
-}
-
-/* ==========================================================================
-   Desktop back-to-top button
-   Warm brand-toned button, centered higher in the desktop viewport.
-   Hidden on mobile. JavaScript toggles .is-visible after the hero area.
-   ========================================================================== */
 .back-to-top-btn {
-  display: none;
+  position: fixed;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  right: 1.25rem;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: var(--brand-cream);
+  border: 1px solid var(--hairline);
+  background: var(--brand-dark);
+  box-shadow: 0 6px 20px rgb(18 15 12 / 25%);
+  transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background-color .2s ease;
 }
 
-@media (min-width: 768px) {
-  .back-to-top-btn {
-    position: fixed;
-    left: 50%;
-    bottom: max(2rem, calc(20vh - 7.1rem));
-    z-index: 70;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.45rem;
-    height: 5.45rem;
-    padding: 0;
-    border: 1px solid rgba(192, 94, 53, 0.62);
-    border-radius: 999px;
-    background:
-      radial-gradient(circle at 34% 24%, rgba(245, 230, 208, 0.22) 0%, rgba(217, 137, 90, 0.18) 36%, rgba(45, 18, 0, 0.72) 64%, rgba(13, 5, 0, 0.94) 100%),
-      linear-gradient(145deg, rgba(192, 94, 53, 0.30), rgba(13, 5, 0, 0.96));
-    color: rgba(254, 242, 242, 0.96);
-    box-shadow:
-      inset 0 0 0 1px rgba(254, 242, 242, 0.10),
-      inset 0 -18px 30px rgba(13, 5, 0, 0.45),
-      0 -2px 18px rgba(192, 94, 53, 0.18),
-      0 20px 46px rgba(0, 0, 0, 0.56);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, 1.1rem) scale(0.96);
-    will-change: opacity, transform;
-    transition:
-      opacity 0.95s ease,
-      transform 1.05s cubic-bezier(.22, 1, .36, 1),
-      border-color 0.42s ease,
-      background-color 0.42s ease,
-      box-shadow 0.42s ease;
-  }
-
-  .back-to-top-btn__icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    display: block;
-    transform: none;
-    will-change: transform, opacity;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
-    transition: transform 0.42s ease;
-  }
-
-  .back-to-top-btn.is-visible .back-to-top-btn__icon {
-    animation: backToTopArrowRise 2.2s cubic-bezier(.45, 0, .25, 1) infinite;
-  }
-
-  .back-to-top-btn.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, 0) scale(1);
-  }
-
-  .back-to-top-btn:hover,
-  .back-to-top-btn:focus-visible {
-    border-color: rgba(217, 137, 90, 0.92);
-    box-shadow:
-      inset 0 0 0 1px rgba(254, 242, 242, 0.14),
-      inset 0 -18px 30px rgba(13, 5, 0, 0.36),
-      0 -3px 24px rgba(192, 94, 53, 0.30),
-      0 24px 52px rgba(0, 0, 0, 0.66);
-    outline: none;
-    transform: translate(-50%, -0.35rem) scale(1.02);
-  }
-
-  .back-to-top-btn:hover .back-to-top-btn__icon,
-  .back-to-top-btn:focus-visible .back-to-top-btn__icon {
-    animation-duration: 1.65s;
-  }
-
-  .back-to-top-btn.is-scrolling-top {
-    opacity: 0.72;
-    transform: translate(-50%, -0.55rem) scale(0.985);
-    pointer-events: none;
-  }
-
-  .back-to-top-btn.is-scrolling-top .back-to-top-btn__icon {
-    animation-duration: 1.25s;
-  }
-
-  .back-to-top-btn:active {
-    transform: translate(-50%, -0.12rem) scale(0.985);
-  }
+.back-to-top-btn svg {
+  width: 32px;
+  height: 32px;
 }
 
-@media (max-width: 767px) {
-  .back-to-top-btn {
-    display: none !important;
-  }
+.back-to-top-btn:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
 }
 
-
-/* Contact order CTA: animated corporate surface shared with the telephone FAB. */
-#contact .contact-order-cta {
-  position: relative;
-  overflow: visible;
-  border: 1px solid rgba(254, 242, 242, 0.12);
-  text-shadow: 0 1px 1px rgba(13, 5, 0, 0.24);
-  transform: translateY(0) scale(1);
-  transition:
-    transform .20s ease,
-    box-shadow .20s ease,
-    border-color .20s ease;
-}
-
-#contact .contact-order-cta svg {
-  position: relative;
-  z-index: 2;
-  transition: transform .20s ease;
-  filter: none;
-}
-
-#contact .contact-order-cta:hover,
-#contact .contact-order-cta:focus-visible {
-  border-color: rgba(254, 242, 242, 0.30);
-  box-shadow:
-    0 20px 38px rgba(0, 0, 0, 0.38),
-    0 12px 28px rgba(220, 38, 38, 0.40),
-    0 0 30px rgba(185, 28, 28, 0.30);
-  transform: translateY(-2px) scale(1.006);
-  outline: none;
-}
-
-#contact .contact-order-cta:focus-visible {
-  outline: 2px solid var(--brand-cream);
-  outline-offset: 4px;
-}
-
-#contact .contact-order-cta:hover svg,
-#contact .contact-order-cta:focus-visible svg {
-  transform: translateY(-1px);
-}
-
-#contact .contact-order-cta:active {
-  box-shadow:
-    0 10px 20px rgba(0, 0, 0, 0.30),
-    0 6px 16px rgba(153, 27, 27, 0.28);
-  transform: translateY(0) scale(0.992);
-}
-
-
-
-/* Opening hours card: smoother and more consistent formatting */
 .opening-hours-list {
   display: grid;
-  gap: 0.65rem;
-  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .opening-hours-row {
   display: grid;
-  grid-template-columns: minmax(74px, 0.72fr) 1fr;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.72rem 0.82rem;
-  border: 1px solid rgba(192, 94, 53, 0.13);
-  border-radius: 0.55rem;
-  background:
-    linear-gradient(145deg, rgba(45, 18, 0, 0.72), rgba(13, 5, 0, 0.34));
-  box-shadow:
-    inset 0 1px 0 rgba(254, 242, 242, 0.035),
-    0 9px 18px rgba(0, 0, 0, 0.16);
-}
-
-.opening-day {
-  color: rgba(254, 242, 242, 0.86);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.opening-time {
-  color: var(--brand-muted);
-  line-height: 1.45;
-  text-align: right;
-}
-
-
-/* ==========================================================================
-   Öffnungszeiten (Kontakt)
-   The outer contact column is the only visible box; the inner opening-hours
-   rows are intentionally plain. Mobile sizing lives in responsive.css.
-   ========================================================================== */
-#contact .opening-hours-list {
-  display: grid;
-  gap: 0.38rem;
-  margin-top: 0.15rem;
-}
-
-#contact .opening-hours-row {
-  display: grid !important;
-  grid-template-columns: minmax(4.6rem, 0.9fr) minmax(0, 1.2fr) !important;
+  grid-template-columns: auto 1fr;
   align-items: start;
-  gap: 0.75rem;
-  padding: 0.22rem 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-#contact .opening-day,
-#contact .opening-time {
-  display: block;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  text-align: left !important;
+  gap: .75rem;
+  padding-block: .6rem;
+  border-bottom: 1px solid var(--hairline);
   line-height: 1.55;
 }
 
-#contact .opening-day {
-  color: var(--brand-gold-light);
+.opening-day {
   font-weight: 500;
-  letter-spacing: 0.02em;
 }
 
-#contact .opening-time {
+.opening-time {
+  text-align: right;
   color: var(--brand-muted);
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .back-to-top-btn.is-visible .back-to-top-btn__icon {
-    animation: none !important;
-  }
-}
-
-/* ==========================================================================
-   Motion refinements
-   Compositor-only additions guarded for reduced motion below.
-   ========================================================================== */
-
-/* Cinematic hero: an ultra-slow Ken Burns drift, the page's single signature
-   beat. Desktop only; mobile keeps its own static scale and tighter budget.
-   Pure transform over the already-playing video, so cost is negligible. */
-@keyframes heroKenBurns {
-  0% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: scale(1.085) translate3d(0, -1.4%, 0);
-  }
-}
-
-@media (min-width: 768px) {
-  #heroVideo {
-    transform: scale(1.02);
-    transform-origin: 50% 42%;
-    will-change: transform;
-    animation: heroKenBurns 42s cubic-bezier(.37, 0, .63, 1) infinite alternate;
-  }
-}
-
-/* Gold dividers draw themselves on their own CSS view timeline. */
-@keyframes draw-line-on-view {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.draw-line {
-  transform: scaleX(1);
-  transform-origin: left center;
-}
-
-.gold-line.draw-line {
-  transform-origin: center;
-}
-
-@supports (animation-timeline: view()) {
-  .draw-line {
-    animation-name: draw-line-on-view;
-    animation-duration: 1ms;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view(block);
-    animation-range: entry 0% entry 28%;
-    will-change: transform;
-  }
 }
 
 /* Inline text links: the arrow leads on hover and keyboard focus. */
@@ -1134,26 +807,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #heroVideo,
-  .mobile-cta-fab,
-  #contact .contact-order-cta,
-  .mobile-cta-fab::before,
-  .mobile-cta-fab::after,
-  #contact .contact-order-cta::before,
-  #contact .contact-order-cta::after {
-    animation: none;
-  }
-
-  .mobile-cta-fab,
-  #contact .contact-order-cta {
-    background-position: 50% 50%;
-  }
-
-  .draw-line {
-    animation: none;
-    transform: scaleX(1);
-  }
-
   .link-arrow:hover svg,
   .link-arrow:focus-visible svg {
     transform: none;

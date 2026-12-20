@@ -6,16 +6,26 @@
    No carousel library is used.
    ========================================================================== */
 
-#gallery {
-  overflow: hidden;
+#gallery .gallery-slider {
+  --gallery-card-width: min(72vw, 42rem);
+  position: relative;
+}
+
+.gallery-toggle:not([hidden]) {
+  position: absolute;
+  z-index: 7;
+  top: 1rem;
+  right: calc(max(0px, (100% - var(--gallery-card-width)) / 2) + 1rem);
+  background-color: rgb(18 15 12 / 70%);
+}
+
+.gallery-toggle:not([hidden]):hover {
+  background-color: var(--brand-cream);
 }
 
 #gallery .gallery-mobile-carousel {
   --gallery-gap: clamp(0.75rem, 2vw, 1.15rem);
-  --gallery-card-width: min(72vw, 42rem);
   display: flex !important;
-  grid-template-columns: none !important;
-  grid-auto-flow: initial !important;
   gap: var(--gallery-gap) !important;
   width: 100% !important;
   margin: 0 !important;
@@ -35,11 +45,7 @@
   display: none;
 }
 
-#gallery .gallery-mobile-carousel > .gallery-item,
-#gallery .gallery-mobile-carousel > .gallery-item:first-child,
-#gallery .gallery-mobile-carousel > .gallery-item.col-span-2,
-#gallery .gallery-mobile-carousel > .gallery-item.row-span-2,
-#gallery .gallery-mobile-carousel > .mobile-gallery-terasse {
+#gallery .gallery-mobile-carousel > .gallery-item {
   --gallery-focus: 0;
   --gallery-scale: calc(0.82 + (var(--gallery-focus) * 0.18));
   --gallery-opacity: calc(0.52 + (var(--gallery-focus) * 0.48));
@@ -53,13 +59,10 @@
   min-width: var(--gallery-card-width) !important;
   max-width: var(--gallery-card-width) !important;
   height: auto !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
-  order: initial !important;
   aspect-ratio: 16 / 10 !important;
   overflow: hidden !important;
   border: 1px solid rgba(192, 94, 53, calc(0.10 + (var(--gallery-focus) * 0.38))) !important;
-  border-radius: 1rem !important;
+  border-radius: .4rem !important;
   background:
     radial-gradient(circle at 50% 42%, rgba(185, 28, 28, 0.12), transparent 54%),
     var(--brand-surface) !important;
@@ -111,7 +114,6 @@
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
-  opacity: 0;
   transform: scale(calc(1.075 + (var(--gallery-focus) * 0.025))) !important;
   filter:
     contrast(calc(0.94 + (var(--gallery-focus) * 0.12)))
@@ -122,6 +124,10 @@
     transform .82s cubic-bezier(.22, 1, .36, 1),
     filter .34s ease-out !important;
   will-change: opacity, transform;
+}
+
+#gallery .is-gallery-focus-ready .gallery-item:not(.is-image-ready) img {
+  opacity: 0;
 }
 
 /* The class is added only after the image has loaded and decode() has settled.
@@ -246,13 +252,11 @@
     max-width: none !important;
   }
 
-  #gallery .text-center {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+  #gallery .gallery-slider {
+    --gallery-card-width: min(82vw, 25rem);
   }
 
   #gallery .gallery-mobile-carousel {
-    --gallery-card-width: min(82vw, 25rem);
     --gallery-gap: 0.85rem;
     padding-bottom: 0.75rem !important;
   }
@@ -289,13 +293,8 @@
     transform: translateZ(0) scaleY(1.04);
   }
 
-  #gallery .gallery-mobile-carousel > .gallery-item,
-  #gallery .gallery-mobile-carousel > .gallery-item:first-child,
-  #gallery .gallery-mobile-carousel > .gallery-item.col-span-2,
-  #gallery .gallery-mobile-carousel > .gallery-item.row-span-2,
-  #gallery .gallery-mobile-carousel > .mobile-gallery-terasse {
+  #gallery .gallery-mobile-carousel > .gallery-item {
     aspect-ratio: 4 / 5 !important;
-    border-radius: 0.9rem !important;
   }
 
   #gallery .gallery-mobile-carousel::scroll-button(left),
@@ -315,7 +314,7 @@
 }
 
 @media (min-width: 1200px) {
-  #gallery .gallery-mobile-carousel {
+  #gallery .gallery-slider {
     --gallery-card-width: min(58vw, 43rem);
   }
 }
