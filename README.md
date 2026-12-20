@@ -14,6 +14,8 @@ project/
 ├── index.html
 ├── about/
 │   └── index.html
+├── speisekarte/
+│   └── index.html
 ├── README.md
 ├── DESIGN.md
 ├── PRODUCT.md
@@ -23,6 +25,7 @@ project/
 ├── robots.txt
 ├── sitemap.xml
 ├── css/
+│   ├── fonts.css
 │   ├── tailwind-input.css
 │   ├── tailwind.css
 │   ├── base.css
@@ -33,8 +36,10 @@ project/
 ├── js/
 │   └── script.js
 ├── scripts/
+│   ├── optimize-images.cjs
 │   └── validate-seo.cjs
 └── assets/
+    ├── downloads/
     ├── images/
     ├── videos/
     └── fonts/
@@ -52,13 +57,17 @@ Before editing, check the full project context. Every edit must remain plausible
 
 ```txt
 index.html
+about/index.html
+speisekarte/index.html
 tailwind.config.js
+css/fonts.css
 css/tailwind-input.css
 css/tailwind.css
 css/base.css
 css/layout.css
 css/components.css
 css/responsive.css
+css/gallery-carousel.css
 js/script.js
 README.md
 DESIGN.md
@@ -91,16 +100,17 @@ Do not keep “backup code” inside production files. Use version control for h
 `index.html` currently loads:
 
 ```html
-<link rel="stylesheet" href="css/tailwind.css?v=4">
-<link rel="stylesheet" href="css/base.css?v=15">
-<link rel="stylesheet" href="css/layout.css?v=30">
-<link rel="stylesheet" href="css/components.css?v=51">
-<link rel="stylesheet" href="css/responsive.css?v=67">
-<link rel="stylesheet" href="css/gallery-carousel.css?v=6">
-<script defer src="js/script.js?v=51"></script>
+<link rel="stylesheet" href="css/fonts.css?v=1">
+<link rel="stylesheet" href="css/tailwind.css?v=6">
+<link rel="stylesheet" href="css/base.css?v=16">
+<link rel="stylesheet" href="css/layout.css?v=31">
+<link rel="stylesheet" href="css/components.css?v=53">
+<link rel="stylesheet" href="css/responsive.css?v=69">
+<link rel="stylesheet" href="css/gallery-carousel.css?v=8">
+<script defer src="js/script.js?v=56"></script>
 ```
 
-Increase only the version number of a file that was actually changed.
+Increase only the version number of a file that was actually changed. Keep shared references in sync across all three pages.
 
 ## Required image files
 
@@ -118,6 +128,7 @@ assets/images/holzofen-pizzeria-duesseldorf-medienhafen.webp
 assets/images/holzofen-pizzeria-duesseldorf-medienhafen-mobil.webp
 assets/images/italienisches-restaurant-medienhafen-atmosphaere.webp
 assets/images/pizza-calzone-medienhafen.webp
+assets/images/pizzabaecker-holzofen-duesseldorf.webp
 assets/images/pizzeria-am-medienhafen-duesseldorf.webp
 assets/images/holzofenpizza-frisch-gebacken-duesseldorf.webp
 assets/images/holzpalette-restaurant-medienhafen.webp
@@ -179,14 +190,13 @@ scrollbar styling
 Structural and section-level layout:
 
 ```txt
-base hero title size
-aspect-ratio helpers
-signature media min-height
+shared page width and gutters
+hero grid and information row
+two-column Calzone layout and video aspect ratio
 menu background
 gallery background
 contact background and wood-texture layer
 off-screen rendering hints
-menu tab content sizing
 ```
 
 ### `css/components.css`
@@ -194,20 +204,16 @@ menu tab content sizing
 Reusable visual components and interaction states:
 
 ```txt
-hero overlay
-static Google rating strip with outbound Google Maps link
+fixed navbar, PAM wordmark and call button
+hero overlay, oven mark, title and menu link
+address, opening hours link, static Google rating and playback controls
 initial fade-up animation
 CSS view-timeline reveal animation
-CSS view-timeline divider drawing
-navbar scrolled state
-gold divider
-accessible menu tab states
-general gallery image presentation
-Kontakt with restaurant photo and directions links
+accessible menu tabs, dedicated menu layout and print styles
+paired photos and text on the About page
+Kontakt layout with hours before the map on mobile
 OpenStreetMap styling
 opening hours formatting
-mobile floating call button with deep-red gradient/glow/highlight
-contact “Jetzt Bestellen” deep-red gradient/glow/highlight
 desktop back-to-top button
 video fallback presentation
 CTA styling
@@ -221,15 +227,12 @@ The `.reveal` implementation uses `animation-timeline: view()` inside `@supports
 Responsive overrides only:
 
 ```txt
-mobile navbar centering
-mobile hamburger menu with black dropdown
-mobile call button visibility at top
-visually hidden mobile hero heading for semantic continuity
-mobile hero video sizing
-compact mobile Google rating strip
+mobile navbar with a persistent call button and dark dropdown
+mobile hero media, visible title, menu button and compact information row
 mobile Calzone video keeps its landscape aspect ratio so the complete dish remains visible
 mobile Calzone description starts directly below the media with compact spacing
 mobile Speisekarte 2 × 3 tabs
+dedicated menu category links in three columns on mobile
 mobile Kontakt wood-texture rotation
 mobile modal sizing
 small-phone corrections
@@ -266,23 +269,24 @@ normal scroll-snap behavior remains available without the focus script
 ```txt
 navbar scroll state
 mobile hamburger menu open/close behavior
-desktop-only back-to-top button reveal and scroll animation
+desktop-only back-to-top button visibility, focus return and native scrolling
+responsive menu links and legacy desktop menu redirects
 Speisekarte tab switching
 keyboard navigation for tabs with Arrow keys, Home and End
 mobile swipe between Speisekarte tabs
-smooth anchor scrolling
 Impressum and Datenschutz modals with focus management and focus trapping
 hero video source selection using data-src and data-src-mobile
 below-the-fold lazy video loading
-video autoplay handling and poster fallback on error
+video play/pause controls and poster fallback on error
 automatic pause outside the viewport and while the browser tab is hidden
-resume only for videos that are visible again
+resume only visible videos when playback is enabled
 continuous gallery focus weighting based on distance from the carousel center
+four-second image rotation while the gallery is visible, with manual pause and resume
 ```
 
-Content reveal is no longer controlled by JavaScript. It is implemented in `css/components.css` with CSS view timelines. JavaScript uses `IntersectionObserver` only for video preloading and visibility-based playback.
+Content reveal is no longer controlled by JavaScript. It is implemented in `css/components.css` with CSS view timelines. JavaScript uses `IntersectionObserver` to preload media and run videos and gallery rotation while visible.
 
-The mobile hamburger menu is enabled on mobile and opens a black dropdown with Speisekarte, Über uns and Kontakt in that order. Navbar, toggle, and dropdown share one continuous brand-dark background; the toggle has no persistent frame.
+All three pages share a fixed header with the PAM wordmark, Speisekarte, Über uns, Galerie, Kontakt and a telephone order button. Below 768px, the four links move into a dark dropdown. The call button stays visible. Escape closes the dropdown and returns focus to the toggle.
 
 ## Current page structure
 
@@ -291,9 +295,8 @@ The project has a conversion-focused home page, a dedicated `/speisekarte/` page
 ### Home page
 
 ```txt
-Hero
-Static Google rating strip (4,4 / 5, linked to Google)
-Highlights bar
+Wood oven hero with title and Speisekarte link
+Hero information row with address, hours link, static Google rating (4,4 / 5) and play/pause
 Signature dish / Calzone
 Speisekarte (mobile only; desktop links to /speisekarte/)
 Galerie
@@ -302,18 +305,16 @@ Footer
 Impressum modal
 Datenschutz modal
 Desktop back-to-top button
-Mobile floating call button
 ```
 
 ### `/about/`
 
 ```txt
 Breadcrumb and compact page heading
-History since 1998
-Location in Düsseldorf-Unterbilk and Medienhafen
-Kitchen and quality
+Family history since 1998, kitchen and location in Düsseldorf-Unterbilk
+Photos of the pizza maker, wood-fired pizzas and terrace
 Visible FAQ
-Visit-planning CTA
+Phone link for orders and reservations
 Footer
 ```
 
@@ -324,29 +325,24 @@ Footer
 ```txt
 full desktop navigation
 desktop hero video enabled
-warm gradient atmosphere in Speisekarte
-Speisekarte tabs in one horizontal row
+dedicated Speisekarte with category anchors and PDF download
 larger visual rhythm
 wide gallery carousel with centered snapping
 native CSS carousel arrows and dots where supported
-Kontakt with restaurant photo and directions links
+map and contact information side by side from 1024px
 desktop-only back-to-top button
 ```
 
 ### Mobile
 
 ```txt
-hamburger menu with black dropdown
-centered top wordmark
-menu links ordered Speisekarte, Kontakt
-phone button hidden at page top and visible after scroll
+left-aligned PAM wordmark, call button and hamburger menu
 hero-loop-mob.mp4 selected by JavaScript when available
-reduced hero gradient so video remains visible
-mobile hero label and Speisekarte hero CTA hidden
+centered hero title, oven mark and Speisekarte button
 Calzone.mp4 keeps its landscape aspect ratio on mobile so the complete dish remains visible
 Speisekarte tabs arranged 2 columns × 3 rows
 gallery uses portrait cards, touch swiping and centered snapping
-Kontakt collapses into a single-column flow
+Kontakt in one column with opening hours before the map
 holzpalette-restaurant-medienhafen.webp rotated/scaled for mobile background fit
 ```
 
@@ -371,22 +367,22 @@ the lightweight focus script enhances scale and highlighting but is not required
 no JavaScript reveal fallback is required
 ```
 
-`prefers-reduced-motion` disables decorative entrance movement.
+Both videos autoplay muted when visible and have individual pause buttons. `prefers-reduced-motion` disables entrance animations and smooth scrolling.
 
 ## Brand color system
 
 The project uses these CSS variables in `css/base.css` and the same values in `tailwind.config.js`:
 
 ```txt
---brand-red:        #DC2626
---brand-gold:       #C05E35
---brand-gold-light: #D9895A
---brand-cream:      #FEF2F2
+--brand-red:        #D5391E
+--brand-gold:       #F38A57
+--brand-gold-light: #FFAB75
+--brand-cream:      #FFF5E3
 --brand-warm:       #F5E6D0
---brand-dark:       #0D0500
---brand-surface:    #1A0A00
---brand-surface-2:  #2D1200
---brand-muted:      #C4A882
+--brand-dark:       #120F0C
+--brand-surface:    #1C1612
+--brand-surface-2:  #241B14
+--brand-muted:      #D9C6B3
 ```
 
 ## Video notes
@@ -409,17 +405,15 @@ desktop: data-src="assets/videos/hero-loop.mp4"
 mobile:  data-src-mobile="assets/videos/hero-loop-mob.mp4"
 ```
 
-If playback fails, `script.js` applies the configured poster/background fallback.
+Both home videos have individual play/pause controls. Manual pauses persist across scrolling and browser tab changes. If a video fails to load, `script.js` displays the poster and hides its control.
 
-## Directions and local fonts
+## Local fonts and map
 
-The Kontakt section shows a local restaurant photo and links to OpenStreetMap and Apple Maps. To update the destination, edit the links in `index.html`.
-
-Bodoni Moda and Jost are served from `assets/fonts/` using `css/fonts.css`. The SIL Open Font Licenses are stored alongside the font files. The mobile home section and the dedicated menu page use the same PDF in `assets/downloads/Sk_Aktuell.pdf`.
+The site serves Bodoni Moda and Jost from `assets/fonts/` through `css/fonts.css`. Keep both OFL licenses with the files. The contact section uses `assets/images/standort-medienhafen.svg`, a local drawing based on [OpenStreetMap data](https://www.openstreetmap.org/copyright). Keep the linked attribution directly below the map. Only opening a link requests the external map service.
 
 ## SEO and structured data
 
-Both HTML pages contain canonical, description, robots, Open Graph and Twitter metadata. The home page exposes a linked Schema.org graph for `WebSite`, `WebPage`, `Restaurant` and `ImageObject` entries. The Restaurant links to `/speisekarte/#menu-schema`. The dedicated menu page contains `WebPage`, `BreadcrumbList`, `Menu`, `MenuSection`, all 75 `MenuItem`/`Offer` pairs and a `DigitalDocument` for the PDF download. `/about/` adds `AboutPage`, `BreadcrumbList` and visible, matching `FAQPage` data. `robots.txt` points search engines to `sitemap.xml`. Keep address, telephone number, opening hours and production URLs aligned across HTML, JSON-LD and the sitemap.
+All three HTML pages contain canonical, description, robots, Open Graph and Twitter metadata. The home page exposes a linked Schema.org graph for `WebSite`, `WebPage`, `Restaurant` and `ImageObject` entries. The Restaurant links to `/speisekarte/#menu-schema`. The dedicated menu page contains `WebPage`, `BreadcrumbList`, `Menu`, `MenuSection`, all 76 `MenuItem`/`Offer` pairs and a `DigitalDocument` for the PDF download. `/about/` adds `AboutPage`, `BreadcrumbList` and visible, matching `FAQPage` data. `robots.txt` points search engines to `sitemap.xml`. Keep address, telephone number, opening hours and production URLs aligned across HTML, JSON-LD and the sitemap.
 
 Run the local SEO consistency check after content, price, schema or asset changes:
 
@@ -448,6 +442,15 @@ VS Code → Live Server → right-click index.html → Open with Live Server
 ```
 
 A local server is safer than opening the file via `file://`, especially for video behavior.
+
+## Prüfliste vor Veröffentlichung
+
+- [ ] **Kennnummer klären.** Ist eine USt-IdNr. oder W-IdNr. vergeben, eine davon in beide Impressumstexte eintragen. Keine persönliche Steuer-ID oder Steuernummer veröffentlichen. Siehe die [FAQ des Bundeszentralamts für Steuern](https://bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/FAQ/faq_widnr.html).
+- [ ] **Registereintrag klären.** Bei Eintragung das Register und die Registernummer ergänzen. Bei einer juristischen Person auch die Rechtsform und Vertretungsberechtigten angeben. Maßgeblich ist [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html).
+- [ ] Mit dem Betrieb abgleichen, ob die bisherige Angabe zur Nichtteilnahme an Verbraucherschlichtung weiter zutrifft ([§ 36 VSBG](https://www.gesetze-im-internet.de/vsbg/__36.html)).
+- [ ] Tatsächliche Löschpraxis für Anfragen, Bestellungen und Reservierungen sowie die Dienstleistervereinbarungen prüfen. Falls ein Datenschutzbeauftragter bestellt ist, dessen Kontaktdaten ergänzen. Siehe [Art. 13 und 21 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) und [§ 147 AO](https://www.gesetze-im-internet.de/ao_1977/__147.html).
+
+Die Rechtstexte stehen parallel in `index.html` und `speisekarte/index.html`. Die Seite `about/` verweist auf die Startseite. Nach Änderungen mit `npm run validate:seo` auf Übereinstimmung prüfen.
 
 ## GitHub Pages deployment
 
@@ -520,8 +523,8 @@ pam-pizzeria-am-medienhafen.de
 
 - Public route: `/speisekarte`, served by `speisekarte/index.html`. Static hosts normally redirect it to the canonical `/speisekarte/`.
 - At the existing desktop breakpoint (768px and above), the home menu section is hidden and menu links open the dedicated page. Mobile retains the home menu, category tabs and swipe interaction.
-- The dedicated page works at every width, without JavaScript: all 75 dishes, descriptions, prices and allergen information are HTML. Category links are native, shareable fragment links.
-- PDF: `assets/downloads/Sk_Aktuell.pdf`, linked with a download filename of `Sk_Aktuell.pdf`. This is an unchanged copy of the supplied `speisekarte/Speisekarte_Aktuell_Neu.pdf`. Replace the public PDF when the menu changes; keep HTML and JSON-LD prices aligned.
+- Both menus list 76 items. The dedicated page shows all items, descriptions, prices and allergen information in HTML at every width, even without JavaScript. Category links are native, shareable fragment links.
+- Both menus serve `assets/downloads/Sk_Aktuell.pdf`. The home page uses `Speisekarte-Pizzeria-am-Medienhafen.pdf` as the download name and the dedicated page uses `Sk_Aktuell.pdf`. Keep the published PDF, both HTML menus and JSON-LD in sync when dishes or prices change.
 - Existing desktop `#menu` links are forwarded by JavaScript to the new page. Mobile keeps scrolling to the home section.
 - Sitemap, canonical metadata, social metadata and Restaurant.hasMenu reference the dedicated route. No framework, rewrite rule, backend or deployment change is required.
 - Preserve the lowercase directory spelling `speisekarte` for case-sensitive hosting. The existing artwork and menu source files remain in that directory.

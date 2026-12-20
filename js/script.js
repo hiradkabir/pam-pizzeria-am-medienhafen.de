@@ -25,11 +25,24 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', followLegacyMenuLink);
     desktopMenuQuery.addEventListener('change', followLegacyMenuLink);
 
-  // Navbar scroll
+    // The browser handles scrolling and the CSS motion preference.
     const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    function updateScrollState() {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
+      const revealPoint = Math.min(window.innerHeight * 0.65, 620);
+      backToTopBtn?.classList.toggle('is-visible', desktopMenuQuery.matches && window.scrollY > revealPoint);
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    updateScrollState();
+
+    backToTopBtn?.addEventListener('click', () => {
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    });
 
     // Mobile hamburger navigation
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
@@ -54,126 +67,16 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', closeMobileMenu);
       });
-      document.addEventListener('click', e => {
-        if (navbar?.classList.contains('mobile-menu-open') && !navbar.contains(e.target)) {
+      function closeOutsideMenu(event) {
+        if (navbar.classList.contains('mobile-menu-open')
+            && !mobileMenu.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
           closeMobileMenu();
         }
-      });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768) closeMobileMenu();
-      }, { passive: true });
-    }
-
-
-    // Desktop-only back-to-top button
-    const backToTopBtn = document.getElementById('back-to-top');
-    const desktopBackToTopQuery = window.matchMedia('(min-width: 768px)');
-    let backToTopTicking = false;
-
-    function updateBackToTopButton() {
-      if (!backToTopBtn) return;
-      const revealPoint = Math.min(window.innerHeight * 0.65, 620);
-      const shouldShow = desktopBackToTopQuery.matches && window.scrollY > revealPoint;
-      backToTopBtn.classList.toggle('is-visible', shouldShow);
-      backToTopTicking = false;
-    }
-
-    function requestBackToTopUpdate() {
-      if (backToTopTicking) return;
-      backToTopTicking = true;
-      window.requestAnimationFrame(updateBackToTopButton);
-    }
-
-    let backToTopAnimationFrame = null;
-
-    function easeInOutCubic(t) {
-      return t < 0.5
-        ? 4 * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function scrollSoftlyToTop() {
-      const startY = window.scrollY || document.documentElement.scrollTop || 0;
-      if (startY <= 0) return;
-
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        window.scrollTo(0, 0);
-        return;
       }
-
-      if (backToTopAnimationFrame) {
-        window.cancelAnimationFrame(backToTopAnimationFrame);
-      }
-
-      backToTopBtn?.classList.add('is-scrolling-top');
-
-      const html = document.documentElement;
-      const body = document.body;
-      const previousHtmlScrollBehavior = html.style.scrollBehavior;
-      const previousBodyScrollBehavior = body.style.scrollBehavior;
-
-      /* Prevent CSS scroll-behavior: smooth from fighting the custom frame-by-frame scroll. */
-      html.style.scrollBehavior = 'auto';
-      body.style.scrollBehavior = 'auto';
-
-      const startTime = performance.now();
-      const duration = Math.min(18000, Math.max(5500, startY * 1.55));
-
-      function finishScroll() {
-        window.scrollTo(0, 0);
-        html.style.scrollBehavior = previousHtmlScrollBehavior;
-        body.style.scrollBehavior = previousBodyScrollBehavior;
-        backToTopBtn?.classList.remove('is-scrolling-top');
-        backToTopAnimationFrame = null;
-        updateBackToTopButton();
-      }
-
-      function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = easeInOutCubic(progress);
-        const nextY = Math.max(0, startY * (1 - eased));
-
-        window.scrollTo(0, nextY);
-
-        if (progress < 1 && nextY > 0.5) {
-          backToTopAnimationFrame = window.requestAnimationFrame(step);
-        } else {
-          finishScroll();
-        }
-      }
-
-      backToTopAnimationFrame = window.requestAnimationFrame(step);
+      document.addEventListener('click', closeOutsideMenu);
+      document.addEventListener('focusin', closeOutsideMenu);
+      desktopMenuQuery.addEventListener('change', closeMobileMenu);
     }
-
-    if (backToTopBtn) {
-      backToTopBtn.addEventListener('click', scrollSoftlyToTop);
-      window.addEventListener('scroll', requestBackToTopUpdate, { passive: true });
-      window.addEventListener('resize', requestBackToTopUpdate, { passive: true });
-      desktopBackToTopQuery.addEventListener?.('change', updateBackToTopButton);
-      updateBackToTopButton();
-    }
-
-
-    // Hide the floating telephone button when the full contact CTA is available.
-    const mobileCallButton = document.getElementById('mobile-cta-fab');
-    const contactOrderCta = document.querySelector('#contact .contact-order-cta');
-
-    if (mobileCallButton && contactOrderCta && 'IntersectionObserver' in window) {
-      const contactCtaObserver = new IntersectionObserver(entries => {
-        const contactCtaVisible = entries.some(entry =>
-          entry.isIntersecting && entry.intersectionRatio >= 0.12
-        );
-        mobileCallButton.classList.toggle('is-contact-cta-visible', contactCtaVisible);
-      }, {
-        threshold: [0, 0.12, 0.35],
-        rootMargin: '0px 0px -5% 0px'
-      });
-
-      contactCtaObserver.observe(contactOrderCta);
-    }
-
-
 
     // Gallery focus weighting
     // The centered image is highlighted automatically. Neighboring cards scale
@@ -199,6 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : [];
       let galleryFrame = 0;
       let galleryFocusInitialized = false;
+      let closestIndex = 0;
 
       function markGalleryImageReady(item, image) {
         let finished = false;
@@ -240,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const influenceDistance = Math.max(firstWidth * 1.15, trackRect.width * 0.58);
 
         let closestItem = null;
-        let closestIndex = 0;
         let closestDistance = Number.POSITIVE_INFINITY;
 
         galleryItems.forEach((item, index) => {
@@ -294,60 +197,68 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       requestGalleryFocusUpdate();
+
+      const galleryToggle = document.querySelector('#gallery .gallery-toggle');
+      if (galleryToggle && galleryItems.length > 1 && 'IntersectionObserver' in window) {
+        let visible = false;
+        let paused = false;
+        let timer;
+
+        function advanceGallery() {
+          const next = (closestIndex + 1) % galleryItems.length;
+          // Scroll only the strip. Skip the long reverse animation on wraparound.
+          galleryTrack.scrollTo({
+            left: galleryItems[next].offsetLeft - galleryItems[0].offsetLeft,
+            behavior: next === 0 ? 'instant' : 'auto'
+          });
+        }
+
+        function scheduleGallery() {
+          clearTimeout(timer);
+          if (visible && !paused && !document.hidden) {
+            timer = setTimeout(advanceGallery, 4000);
+          }
+        }
+
+        const galleryObserver = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          scheduleGallery();
+        });
+        galleryObserver.observe(galleryTrack);
+
+        // A swipe, arrow or marker selection gives the new image a full interval.
+        galleryTrack.addEventListener('scroll', scheduleGallery, { passive: true });
+        document.addEventListener('visibilitychange', scheduleGallery);
+        galleryToggle.hidden = false;
+        galleryToggle.addEventListener('click', () => {
+          paused = !paused;
+          galleryToggle.classList.toggle('is-playing', !paused);
+          galleryToggle.setAttribute('aria-label', paused ? 'Bildwechsel starten' : 'Bildwechsel pausieren');
+          scheduleGallery();
+        });
+      }
     }
 
     // Menu tabs
     const tabButtons = [...document.querySelectorAll('.tab-btn')];
     const tabPanels = [...document.querySelectorAll('.tab-content')];
-    let tabSwitchTimeout = null;
-
-    function updateTabState(activeButton) {
-      tabButtons.forEach(button => {
-        const isActive = button === activeButton;
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-selected', String(isActive));
-        button.tabIndex = isActive ? 0 : -1;
-      });
-    }
 
     function activateTab(button, { focus = false } = {}) {
       if (!button) return;
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      if (!panel) return;
 
-      const targetTab = document.getElementById('tab-' + button.dataset.tab);
-      const currentTab = tabPanels.find(panel => !panel.hidden);
-      if (!targetTab) return;
-
+      tabButtons.forEach(tab => {
+        const active = tab === button;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      tabPanels.forEach(candidate => {
+        candidate.hidden = candidate !== panel;
+        candidate.classList.toggle('hidden', candidate.hidden);
+      });
       if (focus) button.focus();
-
-      if (currentTab === targetTab) {
-        updateTabState(button);
-        return;
-      }
-
-      if (tabSwitchTimeout) clearTimeout(tabSwitchTimeout);
-
-      const showNext = () => {
-        tabPanels.forEach(panel => {
-          if (panel !== targetTab) {
-            panel.hidden = true;
-            panel.classList.add('hidden');
-            panel.classList.remove('tab-fading-out', 'tab-entering');
-          }
-        });
-
-        targetTab.hidden = false;
-        targetTab.classList.remove('hidden', 'tab-entering');
-        void targetTab.offsetWidth;
-        targetTab.classList.add('tab-entering');
-        updateTabState(button);
-      };
-
-      if (currentTab) {
-        currentTab.classList.add('tab-fading-out');
-        tabSwitchTimeout = setTimeout(showNext, 310);
-      } else {
-        showNext();
-      }
     }
 
     tabButtons.forEach((button, index) => {
@@ -367,17 +278,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Menu tabs: Swipe-Geste links/rechts wechselt Tab
-    const menuSection = document.getElementById('menu');
-    if (menuSection) {
+    if (homeMenu) {
       const tabOrder = tabButtons.map(button => button.dataset.tab);
       let touchStartX = 0, touchStartY = 0, touchActive = false;
-      menuSection.addEventListener('touchstart', (e) => {
+      homeMenu.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
         touchActive = true;
       }, { passive: true });
-      menuSection.addEventListener('touchend', (e) => {
+      homeMenu.addEventListener('touchend', (e) => {
         if (!touchActive) return;
         touchActive = false;
         const dx = e.changedTouches[0].clientX - touchStartX;
@@ -396,22 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
       trigger.addEventListener('click', () => {
         const targetButton = tabButtons.find(button => button.dataset.tab === trigger.dataset.openMenuTab);
         activateTab(targetButton);
-        menuSection?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'start'
-        });
-      });
-    });
-
-    // Smooth anchor scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const href = a.getAttribute('href');
-        if (href === '#' || a.id === 'open-datenschutz') return;
-        // Native anchors keep shareable category URLs on the standalone menu.
-        if (document.body.classList.contains('menu-page')) return;
-        e.preventDefault();
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetButton?.focus({ preventScroll: true });
+        homeMenu?.scrollIntoView();
       });
     });
 
@@ -445,6 +341,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (activeModal === modal) {
         activeModal = null;
+        if (modal.matches(':target') || modal.querySelector(':target')) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
         setPageInert(false);
         document.body.style.overflow = previousBodyOverflow;
 
@@ -458,9 +357,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openModal(id, opener) {
       const modal = document.getElementById(id);
-      if (!modal) return;
+      if (!modal || activeModal === modal) return;
 
-      if (activeModal && activeModal !== modal) {
+      if (activeModal) {
         closeModal(activeModal.id, { restoreFocus: false });
       }
 
@@ -473,6 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.setAttribute('aria-hidden', 'false');
       modal.setAttribute('aria-modal', 'true');
       document.body.style.overflow = 'hidden';
+      modal.querySelector('.overflow-y-auto').scrollTop = 0;
       setPageInert(true);
 
       window.requestAnimationFrame(() => {
@@ -499,20 +399,27 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       const modalId = modalByHash[window.location.hash.toLowerCase()];
       if (modalId) openModal(modalId);
+      else if (activeModal) closeModal(activeModal.id);
     }
 
     window.addEventListener('hashchange', openModalFromHash);
     openModalFromHash();
 
     modalIds.forEach(id => {
-      document.getElementById(id + '-close')?.addEventListener('click', () => closeModal(id));
+      document.getElementById(id + '-close')?.addEventListener('click', event => {
+        event.preventDefault();
+        closeModal(id);
+      });
       document.getElementById(id + '-backdrop')?.addEventListener('click', () => closeModal(id));
     });
 
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         if (activeModal) closeModal(activeModal.id);
-        closeMobileMenu();
+        else if (navbar.classList.contains('mobile-menu-open')) {
+          closeMobileMenu();
+          mobileMenuToggle.focus();
+        }
         return;
       }
 
@@ -535,40 +442,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    /* === Background video loading, visibility playback and fallback ===
-       Below-the-fold videos load only when scrolled near the viewport, and their
-       large poster is deferred (data-poster) so it is never fetched off-screen.
-       Every video pauses outside the viewport or while the browser tab is hidden,
-       then resumes only when it is on-screen again. The hero loads eagerly and picks
-       one source per device (data-src / data-src-mobile), so exactly one file ever
-       downloads, swapping if the viewport crosses the mobile breakpoint. */
+    // Load the matching hero source and defer the Calzone poster until it is near the viewport.
     (function () {
       const videos = [...document.querySelectorAll('video[data-autoplay-video]')];
+      if (!videos.length) return;
       const mobileQuery = window.matchMedia('(max-width: 767px)');
       const responsiveVideos = videos.filter(video => video.dataset.src);
       const lazyVideos = videos.filter(video => !video.dataset.src);
       const onscreenVideos = new Set();
       const loadedLazyVideos = new WeakSet();
+      const manuallyPaused = new Set();
 
-      function prepareVideo(video) {
-        video.autoplay = false;
-        video.muted = true;
-        video.defaultMuted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.removeAttribute('autoplay');
-        video.setAttribute('muted', '');
-        video.setAttribute('playsinline', '');
-        video.setAttribute('webkit-playsinline', '');
-      }
-
-      function play(video) {
-        if (document.hidden || !onscreenVideos.has(video)) return;
-        const p = video.play();
-        if (p && typeof p.catch === 'function') {
-          /* A rejected play is just autoplay timing: the muted autoplay attribute and
-             the canplay handler retry it. A genuine failure fires the 'error' event. */
-          p.then(() => video.classList.remove('is-video-fallback')).catch(() => {});
+      function updatePlayback(video) {
+        if (manuallyPaused.has(video) || document.hidden || !onscreenVideos.has(video) || video.classList.contains('is-video-fallback')) {
+          if (!video.paused) video.pause();
+        } else if (video.paused) {
+          // Browsers may block autoplay. The play button remains available for a retry.
+          video.play().catch(() => {});
         }
       }
 
@@ -583,6 +473,42 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      videos.forEach(video => {
+        const button = document.querySelector(`.video-toggle[aria-controls="${video.id}"]`);
+        const nativeAutoplay = video.autoplay;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+
+        function syncButton() {
+          if (!button) return;
+          const failed = video.classList.contains('is-video-fallback');
+          const playing = !failed && !video.paused && !video.ended;
+          button.hidden = failed;
+          button.classList.toggle('is-playing', playing);
+          button.setAttribute('aria-label', playing ? 'Video pausieren' : 'Video abspielen');
+        }
+
+        button?.addEventListener('click', () => {
+          if (video.paused) manuallyPaused.delete(video);
+          else manuallyPaused.add(video);
+          // A source change must not let native autoplay override a manual pause.
+          if (nativeAutoplay) video.autoplay = !manuallyPaused.has(video);
+          updatePlayback(video);
+        });
+        ['loadstart', 'play', 'pause', 'ended'].forEach(event => video.addEventListener(event, syncButton));
+        // Recheck visibility and manual pauses if the browser autostarts a new source.
+        video.addEventListener('play', () => updatePlayback(video));
+        video.addEventListener('canplay', () => updatePlayback(video));
+        // Capture errors from a nested <source> as well as a direct video src.
+        video.addEventListener('error', () => {
+          showPosterFallback(video);
+          syncButton();
+        }, true);
+        syncButton();
+      });
+
       function applyResponsiveSource(video) {
         const wanted = (mobileQuery.matches && video.dataset.srcMobile)
           ? video.dataset.srcMobile
@@ -593,41 +519,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (wantedPoster && video.getAttribute('poster') !== wantedPoster) {
           video.setAttribute('poster', wantedPoster);
         }
-        if (video.getAttribute('src') === wanted) { play(video); return; }
-        video.setAttribute('src', wanted);   /* only the matching file is ever requested */
-        prepareVideo(video);
+        if (video.getAttribute('src') === wanted) return;
+        video.classList.remove('is-video-fallback');
+        video.setAttribute('src', wanted);
         video.load();
-        play(video);
+        updatePlayback(video);
       }
 
-      responsiveVideos.forEach(video => {
-        prepareVideo(video);
-        video.addEventListener('canplay', () => play(video));
-        video.addEventListener('error', () => showPosterFallback(video));
-        applyResponsiveSource(video);
-      });
+      responsiveVideos.forEach(applyResponsiveSource);
+      mobileQuery.addEventListener('change', () => responsiveVideos.forEach(applyResponsiveSource));
 
-      /* Crossing the mobile breakpoint swaps the source; the other file is dropped. */
-      const onBreakpointChange = () => responsiveVideos.forEach(applyResponsiveSource);
-      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBreakpointChange);
-      else mobileQuery.addListener(onBreakpointChange);
-
-      /* --- Below-the-fold videos: preload only when near the viewport --- */
       function loadLazyVideo(video) {
         if (loadedLazyVideos.has(video)) return;
         loadedLazyVideos.add(video);
         if (!video.getAttribute('poster') && video.dataset.poster) {
           video.setAttribute('poster', video.dataset.poster);
         }
-        prepareVideo(video);
         video.load();
       }
-
-      lazyVideos.forEach(video => {
-        prepareVideo(video);
-        video.addEventListener('canplay', () => play(video));
-        video.addEventListener('error', () => showPosterFallback(video));
-      });
 
       if ('IntersectionObserver' in window) {
         const preloadObserver = new IntersectionObserver(entries => {
@@ -644,12 +553,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting && entry.intersectionRatio > 0) {
               onscreenVideos.add(video);
               if (lazyVideos.includes(video)) loadLazyVideo(video);
-              play(video);
-              return;
+            } else {
+              onscreenVideos.delete(video);
             }
-
-            onscreenVideos.delete(video);
-            video.pause();
+            updatePlayback(video);
           });
         }, { threshold: 0.01 });
 
@@ -658,27 +565,15 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         videos.forEach(video => onscreenVideos.add(video));
         lazyVideos.forEach(loadLazyVideo);
+        videos.forEach(updatePlayback);
       }
 
-      /* A first user gesture retries autoplay only for on-screen videos. */
-      function resumeOnscreen() {
-        videos.forEach(video => {
-          if (onscreenVideos.has(video)) play(video);
-        });
-      }
-
+      const updateAll = () => videos.forEach(updatePlayback);
+      document.addEventListener('visibilitychange', updateAll);
       ['touchstart', 'click'].forEach(eventName => {
-        window.addEventListener(eventName, resumeOnscreen, { once: true, passive: true });
+        window.addEventListener(eventName, event => {
+          if (!event.target.closest?.('.video-toggle')) updateAll();
+        }, { once: true, passive: true });
       });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          videos.forEach(video => video.pause());
-          return;
-        }
-        resumeOnscreen();
-      });
-
-      resumeOnscreen();
     })();
 });

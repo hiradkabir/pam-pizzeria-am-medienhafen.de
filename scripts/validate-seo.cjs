@@ -145,7 +145,7 @@ for (const page of pages) {
   }
 }
 
-for (const cssFile of ['css/layout.css', 'css/components.css', 'css/responsive.css', 'css/gallery-carousel.css']) {
+for (const cssFile of ['css/fonts.css', 'css/layout.css', 'css/components.css', 'css/responsive.css', 'css/gallery-carousel.css']) {
   const css = read(cssFile);
   const cssDir = path.dirname(path.join(root, cssFile));
   for (const match of css.matchAll(/url\(["']?([^"')]+)["']?\)/gi)) {
@@ -168,6 +168,14 @@ for (const url of pages.map(page => page.canonical)) {
 
 // The dedicated menu is useful to guests and crawlers without executing JS.
 const menuHtml = read('speisekarte/index.html');
+const legalCopies = html => [...html.matchAll(/<article class="legal-copy">[\s\S]*?<\/article>/g)]
+  .map(match => match[0].replaceAll('../assets/fonts/', 'assets/fonts/').replace(/\s+/g, ' '));
+const homeLegal = legalCopies(read('index.html'));
+const menuLegal = legalCopies(menuHtml);
+if (homeLegal.length === 2 && menuLegal.length === 2 && homeLegal.every((copy, i) => copy === menuLegal[i])) {
+  pass('Impressum and privacy information match on the home and menu pages');
+} else fail('Legal notices missing or inconsistent between home and menu pages');
+
 const menuMain = menuHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '';
 const menuVisibleText = normalizeText(menuMain);
 if (/role="tabpanel"|\shidden(?:[\s>]|=")|class="[^"]*\bhidden\b/.test(menuMain)) {

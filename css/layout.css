@@ -3,28 +3,58 @@
    Structural helpers and section-level sizing.
    ========================================================================== */
 
-.hero-title-size {
-  font-size: clamp(3.6rem, 9vw, 8rem);
+.page-width {
+  width: min(100% - 2 * var(--page-gutter), 108rem);
+  margin-inline: auto;
 }
 
-.text-italic-custom {
-  font-style: italic;
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: var(--nav-height);
 }
 
-.aspect-3-4 {
-  aspect-ratio: 3 / 4;
+.hero-copy {
+  align-self: center;
+  text-align: center;
+  padding: 1.5rem 0 max(2rem, 15.8svh);
 }
 
-.aspect-1-1 {
-  aspect-ratio: 1 / 1;
+.hero-info {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.8vw, 3rem);
+  min-height: clamp(4.5rem, 10.5svh, 6rem);
+  padding-block: 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
 }
 
-.aspect-2-1 {
-  aspect-ratio: 2 / 1;
+.signature-section, .gallery-section-bg, .contact-section-bg {
+  padding-block: clamp(4rem, 8vw, 9rem);
 }
 
-.signature-media-min-height {
-  min-height: 750px;
+.signature-section {
+  background: var(--brand-surface);
+}
+
+.signature-layout {
+  max-width: 77rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.signature-media {
+  position: relative;
+  aspect-ratio: 1280 / 714;
+  overflow: hidden;
+  border-radius: 0.4rem;
 }
 
 .menu-section-bg {
@@ -32,20 +62,11 @@
 }
 
 .gallery-section-bg {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(to bottom,
-      var(--brand-dark) 0%,
-      rgba(13, 5, 0, 0.94) 18%,
-      rgba(26, 10, 0, 0.74) 48%,
-      rgba(13, 5, 0, 0.94) 84%,
-      var(--brand-dark) 100%),
-    radial-gradient(ellipse 58% 38% at 50% 42%, rgba(192, 94, 53, 0.10) 0%, rgba(13, 5, 0, 0) 68%),
-    var(--brand-surface);
+  background-color: var(--brand-dark);
 }
 
 .contact-section-bg {
+  padding-inline: var(--page-gutter);
   position: relative;
   overflow: hidden;
   background:
@@ -60,7 +81,7 @@
 }
 
 /* The wood texture is only used in the Kontakt section. It is sized independently
-   and softly masked so its PNG edges do not form a hard rectangle. */
+   and softly masked so its edges do not form a hard rectangle. */
 .contact-section-bg::before {
   content: '';
   position: absolute;
@@ -115,12 +136,4 @@
     content-visibility: visible;
     contain-intrinsic-block-size: auto;
   }
-}
-
-/* Keep the menu frame stable while switching tabs. */
-#menu .tab-content:not(.hidden) {
-  min-height: 1180px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
 }

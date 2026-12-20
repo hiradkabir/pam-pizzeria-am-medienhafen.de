@@ -5,6 +5,8 @@ project: "Pizzeria am Medienhafen"
 register: brand
 source_files:
   - index.html
+  - about/index.html
+  - speisekarte/index.html
   - tailwind.config.js
   - css/tailwind-input.css
   - css/tailwind.css
@@ -50,12 +52,13 @@ The design is implemented as a static home page, a dedicated `/speisekarte/` pag
 
 ```txt
 index.html                 content, SEO/Restaurant metadata, section order, media references, modals
-about/index.html           history, local SEO/GEO content, FAQ, breadcrumb and visit CTA
+about/index.html           family history, kitchen, location, FAQ, breadcrumb and call button
+speisekarte/index.html     complete menu, category anchors, PDF download and Menu metadata
 tailwind.config.js         build-time utility theme and content scanning
 css/tailwind.css           generated, locally hosted Tailwind utilities
 css/base.css               brand variables, color fallbacks, browser defaults
 css/layout.css             structural helpers and section backgrounds
-css/components.css         reusable components, CSS view reveals, cards, map and video presentation
+css/components.css         navigation, story sections, menu, CSS view reveals, map and video controls
 css/responsive.css         breakpoint-specific mobile/desktop overrides only
 css/gallery-carousel.css   scroll-snap gallery styling and distance-weighted focus presentation
 js/script.js               required interaction behavior, visibility-based video playback and fallback
@@ -69,19 +72,19 @@ The color system is defined in `:root` in `css/base.css` and mirrored in `tailwi
 
 | Token | Hex | Role | Usage |
 |---|---:|---|---|
-| `--brand-red` | `#DC2626` | Primary action | Order/call CTAs, mobile FAB |
-| `--brand-gold` | `#C05E35` | Main accent | Wordmark, dividers, borders, tabs |
-| `--brand-gold-light` | `#D9895A` | Warm highlight | Hover states and selected details |
-| `--brand-cream` | `#FEF2F2` | Main text | Headings and high-contrast text |
+| `--brand-red` | `#D5391E` | Primary action | Telephone order buttons |
+| `--brand-gold` | `#F38A57` | Main accent | Labels, dividers and borders |
+| `--brand-gold-light` | `#FFAB75` | Warm highlight | Hover and focus states |
+| `--brand-cream` | `#FFF5E3` | Main text | Wordmark, headings, menu button and active tab |
 | `--brand-warm` | `#F5E6D0` | Soft warm tone | Tints and secondary warmth |
-| `--brand-dark` | `#0D0500` | Deep base | Page background and dark fades |
-| `--brand-surface` | `#1A0A00` | Primary surface | Menu and dark section surfaces |
-| `--brand-surface-2` | `#2D1200` | Secondary surface | Cards and signature section |
-| `--brand-muted` | `#C4A882` | Muted text | Descriptions, labels, supporting copy |
+| `--brand-dark` | `#120F0C` | Deep base | Page background and fixed navigation |
+| `--brand-surface` | `#1C1612` | Primary surface | Menu and signature section |
+| `--brand-surface-2` | `#241B14` | Secondary surface | Footer |
+| `--brand-muted` | `#D9C6B3` | Muted text | Descriptions, labels, supporting copy |
 
 ## Typography
 
-Fonts are served locally from `assets/fonts/` via `css/fonts.css`.
+All three pages load Bodoni Moda and Jost locally via css/fonts.css. The WOFF2 files and OFL licenses are in assets/fonts/.
 
 ```txt
 Display/headings: Bodoni Moda
@@ -92,14 +95,17 @@ Base html size:   19px
 ### Current type hierarchy
 
 ```txt
+PAM wordmark:
+italic Bodoni Moda with a curved red underline
+
 Hero title:
-layout.css → .hero-title-size → clamp(3.6rem, 9vw, 8rem)
+components.css → #hero-title → bold Pizzeria above italic am Medienhafen
 
 Mobile hero title:
-responsive.css → .hero-title-size → clamp(1.8rem, 10.2vw, 7.6rem)
+responsive.css → #hero-title → scales with viewport width and height
 
 Section headings:
-index.html Tailwind classes → text-4xl md:text-5xl with Bodoni Moda
+bold Bodoni Moda with an italic Calzone heading
 
 Labels:
 Jost, uppercase, tracked, small size
@@ -119,7 +125,7 @@ large atmospheric hero
 section rhythm with generous vertical padding
 compact mobile sections
 home section anchors plus dedicated menu navigation on desktop
-Kontakt section with restaurant photo and directions links
+Kontakt with hours before the map on mobile
 no separate mobile HTML
 ```
 
@@ -130,7 +136,11 @@ Mobile prioritizes speed, visible CTAs, reduced vertical space, and readable int
 
 ### About page
 
-The About page reuses the same dark surfaces, Bodoni/Jost typography, restrained red CTAs, gold dividers and responsive navigation. Its text-led sections intentionally add search context without introducing a separate visual system or competing with the home page's conversion flow.
+Short sections about the family, kitchen and neighbourhood pair with photos of the pizza maker, wood-fired pizzas and terrace. The visible FAQ and a phone link for orders and reservations follow the story.
+
+### Navigation
+
+All pages share a fixed header with the PAM wordmark on the left and a red telephone order button on the right. The home header is transparent over the hero and turns dark after scrolling. The links appear in the same order everywhere — Speisekarte, Über uns, Galerie, Kontakt. Below 768px they move into a dark dropdown beside the always-visible order button.
 
 ### Hero
 
@@ -143,81 +153,30 @@ desktop hero video: hero-loop.mp4
 mobile hero video: hero-loop-mob.mp4
 desktop hero poster/fallback: holzofen-pizzeria-duesseldorf-medienhafen.webp
 mobile hero poster/fallback: holzofen-pizzeria-duesseldorf-medienhafen-mobil.webp
-dark gradient overlay
-large Bodoni title
-primary CTA to Speisekarte on desktop
-secondary desktop CTA to Kontakt
+dark gradient overlay behind centered text
+oven mark between Holzofenpizza and Seit 1998
+two-line Bodoni title and cream Speisekarte button on all screens
+address, opening hours link, Google rating and playback button along the bottom
 ```
 
-The video element uses `data-src` and `data-src-mobile`; JavaScript selects one source depending on the current breakpoint.
+JavaScript selects the matching `data-src` or `data-src-mobile` video. On phones, the information links stack beside the play/pause button. The address opens Apple Maps and the opening hours link goes to `#contact`.
 
-Mobile:
-
-```txt
-wordmark centered at top
-hamburger menu opens a black dropdown
-navbar, borderless menu toggle and dropdown share the same brand-dark background
-menu links ordered Speisekarte, Kontakt
-hero video remains visible
-hero overlay is reduced so the video is not hidden
-hero title, small label, and Speisekarte hero CTA are hidden
-```
-
-### Google rating strip
-
-A compact trust band sits directly between the Hero and the highlights bar.
-
-```txt
-static score: 4,4 out of 5
-four full stars and one 40% filled star
-no fixed review count that can become stale
-the full band links to the restaurant's current Google result
-no Google widget, API request, tracking script, or additional runtime dependency
-```
-
-The band uses the existing warm surface colors, Bodoni score and Jost labels. On mobile, the text CTA collapses to an arrow so the rating remains compact and readable.
-
-### Highlights bar
-
-Three compact trust signals:
-
-```txt
-Holzofen
-Frische Zutaten
-25+ Jahre
-```
-
-Mobile compresses the section so it does not dominate the screen.
+The manually maintained Google Maps link shows 4,4 out of 5 stars, with the fifth star 40% filled. It uses no review count, widget, API request or tracking script.
 
 ### Signature dish
 
-Calzone video on one side and text on the other.
+The Calzone video sits beside its description, menu number, price and link to the full menu.
 
 ```txt
 video: assets/videos/Calzone.mp4
 poster/fallback: assets/images/pizza-calzone-medienhafen.webp
 ```
 
-On mobile, the media panel uses the video's landscape aspect ratio with `object-fit: contain` and top alignment so the complete dish stays visible. The section has no outer mobile padding, and the description follows with compact top spacing.
+On mobile, the landscape video spans the screen above the description. Its play/pause button sits in the lower right corner.
 
 ### Speisekarte
 
-Tabs are central to the interaction.
-
-Desktop:
-
-```txt
-one horizontal tab row
-warm gradient atmosphere behind the menu
-```
-
-Mobile:
-
-```txt
-PDF download above the category tabs
-tabs become 2 columns × 3 rows
-tab content min-height is removed
-```
+Below 768px, the home menu has six tabs in two columns over a warm gradient. From 768px, links open `/speisekarte/`. Both layouts list the same 76 items.
 
 ### Galerie
 
@@ -229,6 +188,7 @@ The gallery is one horizontal scroll-snap carousel on mobile and desktop:
 horizontal swipe / trackpad scrolling
 mandatory scroll snapping
 one centered card per stop
+automatic advance after four seconds on screen, with a pause button on the photo
 part of the next card remains visible
 native CSS scroll buttons and markers where supported
 lightweight center-distance focus calculation
@@ -260,43 +220,25 @@ The JavaScript dot row is a fallback only and is hidden when native scroll marke
 
 ### Kontakt
 
-The Kontakt section combines a restaurant photo, address and opening hours.
-
 ```txt
-external links to OpenStreetMap and Apple Maps
+local SVG map with linked OpenStreetMap attribution
 address and opening hours nearby
 phone/order CTA
-mobile single-column flow
+single-column flow with opening hours before the map on mobile
+two columns from 1024px
 ```
 
 `holzpalette-restaurant-medienhafen.webp` is used as a warm background layer in the Kontakt section and is adjusted in `responsive.css` for mobile.
 
 ## Components
 
-### Primary CTA
+### Action buttons
 
 ```txt
-default buttons: background --brand-red
-contact “Jetzt Bestellen”: animated deep-red corporate gradient
-contact CTA glow: soft, restrained and behind the button only
-contact CTA highlight: slow light sweep
-text: --brand-cream / white
-shape: rectangular, no rounded pill style
-tone: direct, warm and not neon
-```
-
-The animated corporate treatment is restricted to the contact “Jetzt Bestellen” button and the mobile telephone button. Other buttons remain static.
-
-### Mobile floating call button
-
-```txt
-fixed circular phone button
-animated deep-red corporate gradient
-soft matching glow behind the button
-slow moving highlight sweep
-hidden at the page top
-shown after scroll
-large enough for touch
+telephone orders: white text on --brand-red
+hero menu and PDF download: --brand-dark text on --brand-cream
+rounded ends with brief hover and press feedback
+mobile header call button and menu toggle: at least 44px tall
 ```
 
 ### Desktop back-to-top button
@@ -305,7 +247,7 @@ large enough for touch
 desktop only
 brand-toned circular control
 appears after scrolling
-uses custom frame-by-frame scroll animation
+returns focus to main content and uses native scrolling
 ```
 
 ### Menu tabs
@@ -313,10 +255,9 @@ uses custom frame-by-frame scroll animation
 ```txt
 uppercase Jost
 muted default
-brand-gold active state
+cream active state with dark text
 ARIA tab/tabpanel semantics
 Arrow Left/Right, Home and End keyboard navigation
-desktop row
 mobile 2 × 3 grid
 ```
 
@@ -333,13 +274,12 @@ Allowed:
 ```txt
 initial fade-up entrance
 CSS view-timeline reveal as content enters the viewport
-CSS view-timeline divider drawing
 tab fade
 subtle carousel image zoom
 desktop back-to-top animation
 ```
 
-The general `.reveal` behavior is implemented in CSS with `animation-timeline: view()`. It does not use a JavaScript scroll observer and does not create a reading-progress bar. The reveal uses only opacity and a short vertical translation—never blur. Large menu, gallery, and contact containers are excluded so long mobile sections remain fully sharp and readable. Unsupported browsers use the visible-content fallback.
+The general `.reveal` behavior is implemented in CSS with `animation-timeline: view()`. It does not use a JavaScript scroll observer and does not create a reading-progress bar. The reveal uses only opacity and a short vertical translation—never blur. Large menu, gallery, map, and contact containers are excluded so long mobile sections remain fully sharp and readable. Unsupported browsers use the visible-content fallback.
 
 Avoid:
 
@@ -368,7 +308,7 @@ holzpalette-restaurant-medienhafen.webp: background texture for Kontakt
 
 Assets are large and may not be included in every edit request, but the documented paths must remain stable.
 
-Videos outside the viewport pause automatically to avoid unnecessary decoding and rendering work. A hidden browser tab pauses every video; returning to the page resumes only the videos that are currently visible.
+Both home videos pause outside the viewport or in a hidden browser tab. A manual pause survives scrolling and switching tabs. Both videos loop muted and start when they enter the viewport, including with reduced motion enabled.
 
 ## Mobile design constraints
 
@@ -377,11 +317,8 @@ Mobile is a primary use case.
 Mobile rules:
 
 ```txt
-hamburger menu with black dropdown
-centered wordmark
-menu links ordered Speisekarte, Kontakt
-call button after scroll
-hero video visible
+fixed PAM wordmark, call button and hamburger menu
+visible hero title, menu action and playback control
 touch-driven gallery carousel with centered snapping
 Speisekarte tabs in 2 × 3 layout
 Kontakt readable in one column
@@ -407,4 +344,4 @@ All design edits must stay consistent with `README.md` and `PRODUCT.md`.
 
 ## Dedicated menu page
 
-`/speisekarte/` preserves Bodoni Moda, Jost and the warm dark palette. Centered page, category and subcategory headings, location, a Calzone hero video and a prominent PDF download lead into native category links. The video uses `assets/videos/Calzone.mp4` with the existing autoplay/visibility handling, muted looping, native playback controls and a Calzone poster fallback. Its desktop column is 42% of the content width (1.5 times the former 28% image column), preserving the full video frame; on mobile the hero stacks into one column. All menu categories remain visible as HTML with larger dish descriptions and prices; there are no hidden tab panels on this page. The current menu navigation link uses `aria-current="page"`, color and an underline. Category anchors account for the fixed navbar. Only the desktop home section is hidden (768px+); the mobile home layout is retained.
+The centered `/speisekarte/` heading and PDF download lead straight to native category links. These links wrap into three columns on phones. All categories, prices and allergen details remain visible as HTML without JavaScript. An underline and `aria-current="page"` identify the active navigation link. Category anchors leave room for the fixed header.

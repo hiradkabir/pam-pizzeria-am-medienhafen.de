@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0D0500">
-  <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#120F0C">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Speisekarte der Pizzeria am Medienhafen in Düsseldorf-Unterbilk: Holzofenpizza, Pasta, Antipasti, Salate und Getränke mit Preisen, Allergenen und PDF-Download.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Speisekarte mit Preisen | Pizzeria am Medienhafen Düsseldorf</title>
@@ -28,12 +28,12 @@
   <meta name="twitter:image:alt" content="Holzofen der Pizzeria am Medienhafen in Düsseldorf">
   <link rel="preload" as="image" type="image/webp" href="../assets/images/pizza-calzone-medienhafen.webp" fetchpriority="high">
   <link rel="stylesheet" href="../css/fonts.css?v=1">
-  <link rel="stylesheet" href="../css/tailwind.css?v=5">
-  <link rel="stylesheet" href="../css/base.css?v=15">
-  <link rel="stylesheet" href="../css/layout.css?v=30">
-  <link rel="stylesheet" href="../css/components.css?v=52">
-  <link rel="stylesheet" href="../css/responsive.css?v=68">
-  <script defer src="../js/script.js?v=52"></script>
+  <link rel="stylesheet" href="../css/tailwind.css?v=6">
+  <link rel="stylesheet" href="../css/base.css?v=16">
+  <link rel="stylesheet" href="../css/layout.css?v=31">
+  <link rel="stylesheet" href="../css/components.css?v=53">
+  <link rel="stylesheet" href="../css/responsive.css?v=69">
+  <script defer src="../js/script.js?v=56"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1113,64 +1113,41 @@
 </head>
 <body class="menu-page bg-brand-dark text-brand-cream antialiased overflow-x-hidden">
 <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4 lg:px-12">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <a href="../" aria-label="Zur Startseite" class="flex flex-col leading-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
-      <span class="font-display text-brand-gold text-xl tracking-widest">PIZZERIA</span>
-      <span class="font-display text-brand-cream text-[10px] tracking-[0.35em] mt-0.5">AM MEDIENHAFEN</span>
+<nav id="navbar" aria-label="Hauptnavigation">
+  <div class="page-width nav-inner">
+    <a href="../" class="wordmark" aria-label="PAM – Pizzeria am Medienhafen, Startseite">PAM</a>
+    <a class="button button-order" href="tel:+492113033852" aria-label="Bestellen per Telefon unter 0211 30 33 852">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
+      </svg>
+      <span>Bestellen</span>
     </a>
-
-    <button id="mobile-menu-toggle"
-            class="mobile-menu-toggle md:hidden"
-            type="button"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            aria-label="Menü öffnen">
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button"
+            aria-controls="mobile-menu" aria-expanded="false" aria-label="Menü öffnen">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </button>
-
-    <div id="mobile-menu" class="mobile-nav-links" role="navigation" aria-label="Mobile Navigation">
-      <a href="./" aria-current="page" class="mobile-nav-link">Speisekarte</a>
-      <a href="../about/" class="mobile-nav-link">Über uns</a>
-      <a href="../#contact" class="mobile-nav-link">Kontakt</a>
+    <div id="mobile-menu" class="nav-links">
+      <a href="./" aria-current="page">Speisekarte</a>
+      <a href="../about/">Über uns</a>
+      <a href="../#gallery">Galerie</a>
+      <a href="../#contact">Kontakt</a>
     </div>
-
-    <ul class="hidden md:flex items-center gap-8 text-[11px] font-sans tracking-widest uppercase text-brand-muted">
-      <li><a href="../" class="hover:text-brand-gold transition-colors duration-200">Startseite</a></li>
-      <li><a href="./" aria-current="page"    class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Speisekarte</a></li>
-      <li><a href="../about/" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Über uns</a></li>
-      <li><a href="../#gallery" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Galerie</a></li>
-      <li><a href="../#contact" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Kontakt</a></li>
-    </ul>
-
-    <a href="tel:+492113033852"
-       class="hidden md:flex items-center gap-2 bg-brand-red hover:bg-red-700 text-white text-[11px] font-sans tracking-wider uppercase px-6 py-3 transition-colors duration-200 cursor-pointer">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
-      </svg>
-      Bestellen
-    </a>
   </div>
 </nav>
+
 <main id="main-content" tabindex="-1">
 <section id="menu" class="menu-page-content menu-section-bg px-6">
   <div class="max-w-6xl mx-auto">
     <nav aria-label="Brotkrumen" class="menu-breadcrumb"><a href="../">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Speisekarte</span></nav>
     <header class="menu-page-heading">
-      <h1 class="font-display text-4xl md:text-5xl text-brand-cream mb-5">Unsere Speisekarte</h1>
-      <div class="menu-page-hero-layout">
-        <div>
-        <div class="menu-page-actions">
-          <a class="menu-download" href="../assets/downloads/Sk_Aktuell.pdf" download="Sk_Aktuell.pdf" type="application/pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
-            Speisekarte als PDF herunterladen
-          </a>
-        </div>
-        <p class="menu-page-note">Alle Preise inkl. MwSt. · Wir bieten keine veganen Gerichte an.</p>
-        </div>
-      </div>
+      <h1 class="font-display">Speisekarte</h1>
+      <a class="menu-download" href="../assets/downloads/Sk_Aktuell.pdf" download="Sk_Aktuell.pdf" type="application/pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        Karte als PDF
+      </a>
+      <p class="menu-page-note">Alle Preise inkl. MwSt. · Wir bieten keine veganen Gerichte an.</p>
     </header>
     <nav class="menu-categories" aria-label="Speisekarten-Kategorien">
       <a href="#pizzen">Pizzen</a><a href="#pasta">Pasta</a><a href="#antipasti">Antipasti</a><a href="#insalate">Salate</a><a href="#getraenke">Getränke</a><a href="#allergene">Allergene</a>
@@ -1359,19 +1336,15 @@
 <footer class="bg-brand-surface-2 border-t border-brand-gold/10 py-12 px-6">
   <div class="max-w-6xl mx-auto">
     <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-      <div class="text-center md:text-left">
-        <p class="font-display text-brand-gold text-lg tracking-widest">PIZZERIA</p>
-        <p class="font-display text-brand-cream text-[10px] tracking-[0.35em] mt-0.5">AM MEDIENHAFEN</p>
-      </div>
-
+      <a href="../" class="wordmark" aria-label="PAM – Pizzeria am Medienhafen, Startseite">PAM</a>
       <nav aria-label="Footer Navigation">
         <ul class="flex flex-wrap justify-center gap-5 text-[11px] font-sans tracking-widest uppercase text-brand-muted">
           <li><a href="../" class="hover:text-brand-gold transition-colors">Startseite</a></li>
           <li><a href="./" aria-current="page"    class="hover:text-brand-gold transition-colors cursor-pointer">Speisekarte</a></li>
           <li><a href="../#gallery" class="hover:text-brand-gold transition-colors cursor-pointer">Galerie</a></li>
           <li><a href="../#contact" class="hover:text-brand-gold transition-colors cursor-pointer">Kontakt</a></li>
-          <li><a href="#" id="open-impressum"   class="hover:text-brand-gold transition-colors cursor-pointer">Impressum</a></li>
-          <li><a href="#modal-datenschutz" id="open-datenschutz" class="hover:text-brand-gold transition-colors cursor-pointer">Datenschutz</a></li>
+          <li><a href="#impressum" id="open-impressum"   class="hover:text-brand-gold transition-colors cursor-pointer">Impressum</a></li>
+          <li><a href="#datenschutz" id="open-datenschutz" class="hover:text-brand-gold transition-colors cursor-pointer">Datenschutz</a></li>
         </ul>
       </nav>
 
@@ -1386,86 +1359,101 @@
 </footer>
 
 <!-- ═══════════  IMPRESSUM MODAL  ═══════════ -->
-<div id="modal-impressum" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-impressum-title" tabindex="-1" hidden>
+<div id="modal-impressum" class="legal-dialog fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="impressum" tabindex="-1">
   <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" id="modal-impressum-backdrop"></div>
   <div class="relative z-10 bg-brand-surface border border-brand-gold/20 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 md:p-12">
-    <button id="modal-impressum-close" type="button" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
+    <a id="modal-impressum-close" href="#open-impressum" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
+    </a>
     <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-3">Rechtliches</p>
-    <h2 id="modal-impressum-title" class="font-display text-3xl text-brand-cream mb-2">Impressum</h2>
+    <h2 id="impressum" class="font-display text-3xl text-brand-cream mb-2">Impressum</h2>
     <div class="w-10 h-0.5 bg-gradient-to-r from-brand-gold to-transparent mb-8"></div>
-    <div class="font-sans text-brand-muted text-sm leading-relaxed space-y-7">
+    <article class="legal-copy">
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h3>
+        <h3>Anbieter gemäß § 5 DDG und § 18 Abs. 1 MStV</h3>
         <p>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Kontakt</h3>
-        <p>Telefon: <a href="tel:+492113033852" class="text-brand-gold hover:text-brand-gold-light transition-colors">+49 (0) 211 · 30 33 852</a><br>E-Mail: <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a></p>
+        <h3>Kontakt</h3>
+        <p>Telefon <a href="tel:+492113033852">0211 30 33 852</a><br>E-Mail <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Zuständige Aufsichtsbehörde</h3>
-        <p>Landeshauptstadt Düsseldorf<br>Ordnungsamt – Gewerbe- und Gaststättenangelegenheiten<br>Worringer Straße 111<br>40210 Düsseldorf<br><a href="https://www.duesseldorf.de/ordnungsamt/gewerbe/gastst" target="_blank" rel="noopener" class="text-brand-gold hover:text-brand-gold-light transition-colors">www.duesseldorf.de/ordnungsamt/gewerbe/gastst</a></p>
+        <h3>Aufsichtsbehörde für das Gaststättengewerbe</h3>
+        <p>Landeshauptstadt Düsseldorf<br>Ordnungsamt – Gewerbeangelegenheiten<br>Worringer Straße 111<br>40210 Düsseldorf</p>
+        <p><a href="https://www.duesseldorf.de/ordnungsamt/gewerbe/gastst" target="_blank" rel="noopener noreferrer">Gaststättenerlaubnisse beim Ordnungsamt Düsseldorf</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Verbraucherstreitbeilegung gemäß § 36 VSBG</h3>
+        <h3>Verbraucherstreitbeilegung nach § 36 VSBG</h3>
         <p>Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Urheberrecht</h3>
-        <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+        <h3>Urheberrecht und Lizenzen</h3>
+        <p>Für die Nutzung unserer Texte, Fotos und Videos außerhalb der gesetzlichen Erlaubnisse ist die Zustimmung der Rechteinhaber erforderlich.</p>
+        <p>Die Standortkarte beruht auf Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende (ODbL)</a>. Für die Schriften gelten die SIL Open Font Licenses von <a href="../assets/fonts/bodonimoda-OFL.txt">Bodoni Moda</a> und <a href="../assets/fonts/jost-OFL.txt">Jost</a>.</p>
       </div>
-    </div>
+    </article>
   </div>
 </div>
 
 <!-- ═══════════  DATENSCHUTZ MODAL  ═══════════ -->
-<div id="modal-datenschutz" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="modal-datenschutz-title" tabindex="-1" hidden>
+<div id="modal-datenschutz" class="legal-dialog fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="datenschutz" tabindex="-1">
   <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" id="modal-datenschutz-backdrop"></div>
   <div class="relative z-10 bg-brand-surface border border-brand-gold/20 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 md:p-12">
-    <button id="modal-datenschutz-close" type="button" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
+    <a id="modal-datenschutz-close" href="#open-datenschutz" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
+    </a>
     <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-3">Rechtliches</p>
-    <h2 id="modal-datenschutz-title" class="font-display text-3xl text-brand-cream mb-2">Datenschutzerklärung</h2>
+    <h2 id="datenschutz" class="font-display text-3xl text-brand-cream mb-2">Datenschutzerklärung</h2>
     <div class="w-10 h-0.5 bg-gradient-to-r from-brand-gold to-transparent mb-8"></div>
-    <div class="font-sans text-brand-muted text-sm leading-relaxed space-y-7">
+    <article class="legal-copy">
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">1. Verantwortlicher</h3>
-        <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br><br>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf<br>Telefon: <a href="tel:+492113033852" class="text-brand-gold hover:text-brand-gold-light transition-colors">+49 (0) 211 · 30 33 852</a><br>E-Mail: <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a></p>
+        <h3>1. Wer ist verantwortlich?</h3>
+        <p>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf</p>
+        <p>Telefon <a href="tel:+492113033852">0211 30 33 852</a><br>E-Mail <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">2. Aufruf der Website und PDF-Download</h3>
-        <p>Sie können diese Website und die Speisekarte ohne Anmeldung nutzen. Wir verwenden auf diesen Seiten keine Analyse- oder Tracking-Dienste, setzen keine Cookies und speichern keine Informationen im lokalen Browserspeicher. Die Schriftdateien und die PDF-Speisekarte werden über dieselbe Domain ausgeliefert wie die Webseiten. Wir erfassen den Download nicht gesondert und treffen keine automatisierten Entscheidungen einschließlich Profiling.</p>
+        <h3>2. Besuch der Website und Speisekarte</h3>
+        <p>Sie können die Seiten ohne Anmeldung besuchen und die Speisekarte als PDF herunterladen. Wir liefern auch Schriften, Bilder, Videos und die Standortkarte über unsere eigene Domain aus. Wir zählen PDF-Downloads nicht gesondert.</p>
+        <p>Die Website setzt keine Cookies und speichert Ihre Auswahl in der Galerie oder bei den Videos nicht dauerhaft im Browser. Wir verwenden keine Analyse- oder Trackingdienste und treffen keine automatisierten Entscheidungen einschließlich Profiling.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">3. Hosting über GitHub Pages</h3>
-        <p>Wir stellen diese Website über GitHub Pages bereit. Empfänger der beim Abruf übermittelten Daten ist GitHub (GitHub, Inc., USA, beziehungsweise GitHub B.V., Niederlande). Beim Aufruf einer Seite oder Datei erhält GitHub technisch erforderliche Verbindungsdaten, darunter die IP-Adresse, die angeforderte Ressource und Angaben zum Browser. GitHub protokolliert und speichert nach eigenen Angaben die IP-Adresse zu Sicherheitszwecken.</p>
-        <p class="mt-2">Rechtsgrundlage für die Bereitstellung durch uns ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website. Für die Aufbewahrung der Protokolle nennt GitHub keine feste Frist für GitHub Pages. Laut GitHub richtet sich die Dauer nach dem Zweck der Verarbeitung sowie nach rechtlichen Pflichten. Wir haben keinen Zugriff auf diese Protokolle.</p>
-        <p class="mt-2">GitHub kann Daten in den USA und weiteren Ländern verarbeiten. GitHub nennt für Übermittlungen in die USA das EU–US Data Privacy Framework (Art. 45 DSGVO) und für Übermittlungen in Länder ohne Angemessenheitsbeschluss grundsätzlich die EU-Standardvertragsklauseln (Art. 46 DSGVO). Weitere Informationen finden Sie in den <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Hinweise zu GitHub Pages</a> und in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Datenschutzerklärung von GitHub</a>.</p>
+        <h3>3. Bereitstellung über GitHub Pages</h3>
+        <p>Wenn Sie eine Seite oder Datei abrufen, erhält unser Hostinganbieter GitHub (GitHub B.V., Niederlande, bzw. GitHub, Inc., USA) Ihre IP-Adresse und technische Anfragedaten wie den Dateipfad, den Zeitpunkt und Angaben zum Browser. An der Auslieferung können Dienstleister für die Inhaltsverteilung beteiligt sein. Ohne die erforderlichen Verbindungsdaten kann der Server die angefragten Inhalte nicht senden.</p>
+        <p>Unser berechtigtes Interesse ist es, die Website zuverlässig bereitzustellen und Missbrauch abzuwehren (Art. 6 Abs. 1 Buchst. f DSGVO). <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a> protokolliert IP-Adressen zur Sicherheit. GitHub veröffentlicht dafür keine feste Löschfrist. Maßgeblich sind insbesondere der Sicherheitszweck und gesetzliche Pflichten. Wir haben keinen Zugriff auf diese Protokolle.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">4. Kontakt per Telefon oder E-Mail</h3>
-        <p>Wenn Sie uns anrufen oder eine E-Mail schreiben, verarbeiten wir die von Ihnen mitgeteilten Angaben, etwa Namen, Kontaktdaten und Inhalt Ihrer Anfrage. Wir nutzen diese Daten, um Ihre Anfrage zu beantworten und gegebenenfalls Ihre Reservierung oder Bestellung zu bearbeiten. Für vertragliche und vorvertragliche Anfragen gilt Art. 6 Abs. 1 lit. b DSGVO. Bei sonstigen Anfragen ist die Bearbeitung auf Grundlage unseres berechtigten Interesses an der Kommunikation mit Ihnen nach Art. 6 Abs. 1 lit. f DSGVO zulässig.</p>
-        <p class="mt-2">E-Mails an die angegebene Adresse empfängt unser E-Mail-Anbieter Yahoo International Limited mit Sitz in Irland. Informationen zur Verarbeitung durch Yahoo und zu dessen internationalen Übermittlungen finden Sie in den <a href="https://legal.yahoo.com/ie/en/yahoo/privacy/" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Datenschutzhinweise von Yahoo</a>. Ihre Angaben sind freiwillig. Für eine Antwort oder die Bearbeitung Ihrer Anfrage benötigen wir die dafür erforderlichen Kontakt- und Auftragsdaten.</p>
-        <p class="mt-2">Wir löschen Kontaktdaten und Nachrichten, wenn die Anfrage erledigt ist und die Daten für die Abwicklung oder zur Geltendmachung oder Abwehr von Ansprüchen nicht mehr erforderlich sind. Gesetzliche Aufbewahrungspflichten gehen vor (Art. 6 Abs. 1 lit. c DSGVO).</p>
+        <h3>4. Anfragen, Bestellungen und Reservierungen</h3>
+        <p>Wenn Sie anrufen oder uns schreiben, verarbeiten wir Ihre Angaben, etwa Ihren Namen, Ihre Telefonnummer oder E-Mail-Adresse, den Inhalt Ihrer Nachricht und gegebenenfalls Ihre Bestellung oder den Reservierungstermin. Telefonanbieter vermitteln Anrufe. Unser E-Mail-Anbieter <a href="https://legal.yahoo.com/ie/de/yahoo/privacy/index.html" target="_blank" rel="noopener noreferrer">Yahoo International Limited</a>, Dublin, Irland, verarbeitet die Adressen und Inhalte von E-Mails für die Zustellung und Speicherung.</p>
+        <p>Für die Anbahnung und Durchführung eines Vertrags, etwa bei einer Bestellung, gilt Art. 6 Abs. 1 Buchst. b DSGVO. Sonstige Anfragen beantworten wir aufgrund unseres berechtigten Interesses an der Kommunikation mit unseren Gästen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+        <p>Es besteht keine allgemeine Pflicht zur Kontaktaufnahme. Ohne die für Ihr Anliegen nötigen Angaben können wir Ihnen unter Umständen nicht antworten oder Ihre Bestellung bzw. Reservierung nicht ausführen.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">5. Externe Links</h3>
-        <p>Die Google-Bewertungen sowie die Kartenangebote sind als externe Links eingebunden. Beim Öffnen eines Links verarbeitet der jeweilige Anbieter Daten in eigener Verantwortung. Wir unterdrücken die Übermittlung der Adresse dieser Website als Referrer. Die Datenschutzhinweise finden Sie bei <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Google</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">OpenStreetMap</a> und <a href="https://www.apple.com/de/legal/privacy/data/de/apple-maps/" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Apple Karten</a>.</p>
+        <h3>5. Wie lange bewahren wir Ihre Angaben auf?</h3>
+        <p>Wir löschen Anfragen, wenn sie abschließend bearbeitet sind und wir die Angaben nicht mehr für die Abwicklung benötigen. Soweit Daten zur Geltendmachung oder Abwehr konkreter Rechtsansprüche erforderlich sind, bewahren wir sie für diesen Zweck bis zu dessen Wegfall auf (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+        <p>Für gesetzlich aufbewahrungspflichtige Unterlagen gilt Art. 6 Abs. 1 Buchst. c DSGVO in Verbindung mit § 147 AO und gegebenenfalls § 257 HGB. Die Frist beträgt für Handels- und Geschäftsbriefe in der Regel sechs Jahre und für Buchungsbelege acht Jahre. Sie beginnt mit Ablauf des Kalenderjahres, in dem wir den Brief erhalten oder versandt haben oder der Beleg entstanden ist.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">6. Ihre Rechte</h3>
-        <p>Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO). Zur Ausübung Ihrer Rechte genügt eine Nachricht an <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a>.</p>
-        <p class="mt-2"><strong class="text-brand-cream">Widerspruchsrecht nach Art. 21 DSGVO.</strong> Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO Widerspruch einlegen.</p>
+        <h3>6. Verarbeitung außerhalb des Europäischen Wirtschaftsraums</h3>
+        <p>GitHub und Yahoo können Daten auch in den USA und anderen Drittländern verarbeiten. Bei einem Angemessenheitsbeschluss der EU-Kommission gilt Art. 45 DSGVO. Für die USA erfasst dieser Beschluss nur teilnehmende Unternehmen im EU–US Data Privacy Framework. GitHub gibt an, daran teilzunehmen.</p>
+        <p>Für Übermittlungen ohne Angemessenheitsbeschluss nennen die Anbieter insbesondere die <a href="https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj/deu" target="_blank" rel="noopener noreferrer">EU-Standardvertragsklauseln</a> nach Art. 46 DSGVO. Informationen zu den Garantien und den Möglichkeiten, eine Kopie zu erhalten, finden Sie bei <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> und <a href="https://legal.yahoo.com/ie/de/yahoo/privacy/transferfaqs/index.html" target="_blank" rel="noopener noreferrer">Yahoo</a>. Sie können sich dazu auch an uns wenden.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">7. Beschwerderecht</h3>
-        <p>Sie haben gemäß Art. 77 DSGVO das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Für Nordrhein-Westfalen:<br><br>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>Kavalleriestraße 2–4<br>40213 Düsseldorf<br>E-Mail: <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">poststelle@ldi.nrw.de</a><br><a href="https://www.ldi.nrw.de/" target="_blank" rel="noopener" class="text-brand-gold hover:text-brand-gold-light transition-colors">www.ldi.nrw.de</a></p>
+        <h3>7. Externe Links</h3>
+        <p>Wenn Sie einen externen Link öffnen, etwa zu OpenStreetMap, Apple Karten oder den Google-Bewertungen, ruft Ihr Browser das jeweilige Angebot auf. Der Anbieter erhält dann unter anderem Ihre IP-Adresse und verarbeitet die Daten in eigener Verantwortung. Die verlinkten Seiten erhalten dabei von uns keine verweisende Seitenadresse.</p>
       </div>
-      <p class="font-sans text-brand-muted text-xs">Stand November 2026</p>
-    </div>
+      <div class="legal-objection">
+        <h3>8. Ihr Widerspruchsrecht nach Art. 21 DSGVO</h3>
+        <p>Sie können einer Verarbeitung auf Grundlage berechtigter Interessen jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Wenden Sie sich dafür beispielsweise an <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a>.</p>
+        <p>Wir beenden die betreffende Verarbeitung, außer wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder wir benötigen die Daten für die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+      </div>
+      <div>
+        <h3>9. Weitere Rechte und Beschwerden</h3>
+        <p>Sie können unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen (Art. 15 bis 18 und 20 DSGVO). Sie erreichen uns über die Kontaktdaten in Abschnitt 1.</p>
+        <p>Sie können sich nach Art. 77 DSGVO bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem Wohnort, Ihrem Arbeitsplatz oder dem Ort des vermuteten Verstoßes.</p>
+        <p>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>Postfach 20 04 44<br>40102 Düsseldorf<br><a href="https://www.ldi.nrw.de/kontakt" target="_blank" rel="noopener noreferrer">Kontakt und Beschwerdeformular der LDI NRW</a></p>
+      </div>
+      <p class="text-xs">Stand Dezember 2026</p>
+    </article>
   </div>
 </div>
 
@@ -1476,13 +1464,6 @@
     <path d="M19 30L32 17l13 13" />
   </svg>
 </button>
-
-<!-- ═══════════  MOBILE FLOATING CTA  ═══════════ -->
-<a href="tel:+492113033852" id="mobile-cta-fab" class="mobile-cta-fab md:hidden" aria-label="Jetzt anrufen">
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
-  </svg>
-</a>
 
 </body>
 </html>

@@ -55,49 +55,51 @@ the user can find the location without friction
 The website consists of a conversion-focused home page, a dedicated menu page and one editorial SEO/GEO subpage.
 
 ```txt
+Shared header:
+PAM wordmark, Speisekarte, Über uns, Galerie, Kontakt and a telephone order button
+
 Home page:
-Hero
-Static Google rating strip
-Highlights bar
+Wood oven hero with title and Speisekarte button
+Address, opening hours link, Google rating and playback control in the hero
 Signature dish / Calzone
-Speisekarte
+Speisekarte on mobile
 Galerie
 Kontakt & Öffnungszeiten
 Footer
 Impressum modal
 Datenschutz modal
 Desktop back-to-top button
-Mobile floating call button
+
+/speisekarte/:
+76 menu items, category links, allergen details and PDF download
 
 /about/:
 history since 1998
 location and local context
-kitchen and quality
+photos of the pizza maker, wood-fired pizzas and terrace
 visible FAQ
-visit-planning CTA
+phone link for orders and reservations
 ```
 
 ## Current main interactions
 
 ```txt
-navbar changes state after scroll
+fixed header keeps telephone orders available at every scroll position
 mobile hamburger menu provides quick section access
-static 4,4-star Google rating strip links to the current Google result without loading an external widget
-mobile call button appears after scroll and is hidden at the top
-Speisekarte uses tab switching
-Speisekarte exposes accessible tab semantics and keyboard navigation
-mobile Speisekarte supports swipe between tabs
-gallery uses a swipe-and-snap carousel with automatic center-weighted highlighting and one progressive indicator system on mobile and desktop
+hero address opens Apple Maps and opening hours link to Kontakt
+static 4,4-star rating links to Google Maps without loading a review widget
+mobile home menu supports accessible tabs, keyboard navigation and swiping
+gallery advances every four seconds while visible, with pause, swiping and centered snapping on mobile and desktop
 content reveals through CSS view timelines as it enters the viewport without blur
-the contact order button and mobile telephone button use a restrained deep-red gradient, glow and highlight sweep
-desktop back-to-top button scrolls to top
+desktop back-to-top button returns focus to main content
 Impressum and Datenschutz open as modals
 modals move focus inside, trap keyboard focus and return focus to their opener
 hero video selects desktop/mobile source by breakpoint
 below-the-fold videos lazy-load near the viewport
 videos pause outside the viewport and while the browser tab is hidden
-only visible videos resume when the page becomes active again
-videos try autoplay and fall back to poster/background on error
+play/pause controls preserve manual pauses across scrolling and tab changes
+both muted videos autoplay when visible, even with reduced motion enabled
+videos fall back to posters on error
 ```
 
 The viewport reveal is decorative CSS behavior. It uses no JavaScript reveal observer and includes no reading-progress bar.
@@ -182,19 +184,15 @@ Mobile is the priority context.
 Current mobile behavior:
 
 ```txt
-hamburger menu with black dropdown
-centered top wordmark
-menu links ordered Speisekarte, Kontakt
-phone button hidden at page top and visible after scroll
+fixed header with left-aligned PAM wordmark, call button and dark hamburger dropdown
 hero-loop-mob.mp4 used for mobile hero when available
-hero overlay reduced so the video remains visible
-mobile hero label and Speisekarte hero CTA hidden
+visible oven mark, title and Speisekarte button
+address, hours link and rating stacked beside the playback button
 Calzone.mp4 uses its landscape aspect ratio on mobile so the complete dish remains visible
 Calzone description follows directly below the media with compact spacing
 Speisekarte tabs arranged 2 columns × 3 rows
-PDF download above the mobile Speisekarte tabs
 gallery uses portrait cards with touch swiping, centered snapping and automatic focus scaling
-Kontakt content collapses into a single-column flow
+Kontakt shows opening hours before the map in one column
 ```
 
 ## Desktop product behavior
@@ -208,7 +206,7 @@ dedicated /speisekarte/ route with readable dishes, prices, category anchors and
 larger visual rhythm
 wide gallery carousel with centered snapping and automatic focus scaling
 native CSS carousel controls where supported
-Kontakt with restaurant photo and directions links
+map and contact information side by side from 1024px
 desktop-only back-to-top button
 ```
 
@@ -230,7 +228,7 @@ video: assets/videos/Calzone.mp4
 fallback: assets/images/pizza-calzone-medienhafen.webp
 ```
 
-Menu atmosphere:
+Mobile home menu atmosphere:
 
 ```txt
 CSS-based warm gradient overlay without additional media
@@ -250,7 +248,7 @@ readable menu prices
 modals closable by buttons, backdrop, and Escape
 keyboard-operable Speisekarte tabs
 modal focus management and focus return
-directions links identify the external service
+no scroll-trapping map
 ```
 
 Privacy priorities:
@@ -259,8 +257,8 @@ Privacy priorities:
 static site
 no analytics scripts
 no tracking cookies
-same-origin fonts and PDF
-external directions links opened on request
+local fonts and a static map with OpenStreetMap attribution
+external maps open only via links
 legal information accessible in modals
 ```
 
@@ -304,4 +302,4 @@ Every future change should follow this order:
 
 ## Dedicated Speisekarte
 
-Desktop (768px+) uses `/speisekarte/`; the menu section remains on the home page for mobile only. The new route is accessible on all devices and exposes all categories without JavaScript. Its PDF download is `assets/downloads/Sk_Aktuell.pdf`. Menu JSON-LD lives on the dedicated page; the home Restaurant entity points to it. All work is local until the owner has reviewed and authorized publication.
+Desktop (768px+) uses `/speisekarte/`. The mobile home menu contains the same 76 items. The dedicated route works on all devices and exposes all categories without JavaScript. Its PDF download is `assets/downloads/Sk_Aktuell.pdf`. The home Restaurant entity points to the dedicated page’s Menu JSON-LD. All work is local until the owner has reviewed and authorized publication.

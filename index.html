@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0D0500">
-  <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#120F0C">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Holzofenpizza, Pasta und italienische Küche seit 1998 in Düsseldorf-Unterbilk, direkt am Medienhafen. Speisekarte, Öffnungszeiten und telefonische Bestellung.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Pizzeria am Medienhafen | Holzofenpizza in Düsseldorf</title>
@@ -29,13 +29,13 @@
   <link rel="preload" as="image" type="image/webp" href="assets/images/holzofen-pizzeria-duesseldorf-medienhafen-mobil.webp" media="(max-width: 767px)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/images/holzofen-pizzeria-duesseldorf-medienhafen.webp" media="(min-width: 768px)" fetchpriority="high">
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/tailwind.css?v=5">
-  <link rel="stylesheet" href="css/base.css?v=15">
-  <link rel="stylesheet" href="css/layout.css?v=30">
-  <link rel="stylesheet" href="css/components.css?v=52">
-  <link rel="stylesheet" href="css/responsive.css?v=68">
-  <link rel="stylesheet" href="css/gallery-carousel.css?v=6">
-  <script defer src="js/script.js?v=52"></script>
+  <link rel="stylesheet" href="css/tailwind.css?v=6">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="css/layout.css?v=31">
+  <link rel="stylesheet" href="css/components.css?v=53">
+  <link rel="stylesheet" href="css/responsive.css?v=69">
+  <link rel="stylesheet" href="css/gallery-carousel.css?v=8">
+  <script defer src="js/script.js?v=56"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,57 +228,40 @@
 }
   </script>
 </head>
-<body class="bg-brand-dark text-brand-cream antialiased">
+<body class="home-page bg-brand-dark text-brand-cream antialiased">
 
 <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
 
 <!-- ═══════════════════════  NAV  ═══════════════════════ -->
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4 lg:px-12">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <a href="#" class="flex flex-col leading-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
-      <span class="font-display text-brand-gold text-xl tracking-widest">PIZZERIA</span>
-      <span class="font-display text-brand-cream text-[10px] tracking-[0.35em] mt-0.5">AM MEDIENHAFEN</span>
+<nav id="navbar" aria-label="Hauptnavigation">
+  <div class="page-width nav-inner">
+    <a href="#main-content" class="wordmark" aria-label="PAM – Pizzeria am Medienhafen, Startseite">PAM</a>
+    <a class="button button-order" href="tel:+492113033852" aria-label="Bestellen per Telefon unter 0211 30 33 852">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
+      </svg>
+      <span>Bestellen</span>
     </a>
-
-    <button id="mobile-menu-toggle"
-            class="mobile-menu-toggle md:hidden"
-            type="button"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            aria-label="Menü öffnen">
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button"
+            aria-controls="mobile-menu" aria-expanded="false" aria-label="Menü öffnen">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </button>
-
-    <div id="mobile-menu" class="mobile-nav-links" role="navigation" aria-label="Mobile Navigation">
-      <a href="speisekarte/" data-mobile-menu-href="#menu" class="mobile-nav-link">Speisekarte</a>
-      <a href="about/index.html" class="mobile-nav-link">Über uns</a>
-      <a href="#contact" class="mobile-nav-link">Kontakt</a>
+    <div id="mobile-menu" class="nav-links">
+      <a href="speisekarte/" data-mobile-menu-href="#menu">Speisekarte</a>
+      <a href="about/">Über uns</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#contact">Kontakt</a>
     </div>
-
-    <ul class="hidden md:flex items-center gap-8 text-[11px] font-sans tracking-widest uppercase text-brand-muted">
-      <li><a href="speisekarte/" data-mobile-menu-href="#menu"    class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Speisekarte</a></li>
-      <li><a href="about/index.html" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Über uns</a></li>
-      <li><a href="#gallery" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Galerie</a></li>
-      <li><a href="#contact" class="hover:text-brand-gold transition-colors duration-200 cursor-pointer">Kontakt</a></li>
-    </ul>
-
-    <a href="tel:+492113033852"
-       class="hidden md:flex items-center gap-2 bg-brand-red hover:bg-red-700 text-white text-[11px] font-sans tracking-wider uppercase px-6 py-3 transition-colors duration-200 cursor-pointer">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
-      </svg>
-      Bestellen
-    </a>
   </div>
 </nav>
 
 <main id="main-content" tabindex="-1">
 
 <!-- ═══════════════════════  HERO  ═══════════════════════ -->
-<section class="hero-section relative min-h-screen flex items-end overflow-hidden">
-  <div class="absolute inset-0">
+<section class="hero-section" aria-labelledby="hero-title">
+  <div class="hero-media">
     <picture class="absolute inset-0 block" aria-hidden="true">
       <source media="(max-width: 767px)" srcset="assets/images/holzofen-pizzeria-duesseldorf-medienhafen-mobil.webp" type="image/webp">
       <img src="assets/images/holzofen-pizzeria-duesseldorf-medienhafen.webp"
@@ -287,9 +270,9 @@
            decoding="async" fetchpriority="high">
     </picture>
     <video id="heroVideo"
-           class="site-video hero-video w-full h-full object-cover"
+           class="site-video hero-video"
            data-autoplay-video
-           loop muted playsinline preload="metadata"
+           autoplay loop muted playsinline preload="auto"
            data-src="assets/videos/hero-loop.mp4"
            data-src-mobile="assets/videos/hero-loop-mob.mp4"
            data-poster="assets/images/holzofen-pizzeria-duesseldorf-medienhafen.webp"
@@ -297,178 +280,106 @@
            aria-hidden="true">
     </video>
   </div>
-  <div class="hero-overlay absolute inset-0"></div>
-
-  <div class="relative z-10 w-full px-8 lg:px-16 pb-20 lg:pb-28 fade-up">
-    <p class="font-sans text-brand-gold tracking-[0.4em] uppercase text-[11px] mb-7 delay-1 fade-up">
-      Holzofen-Pizzeria in Düsseldorf &nbsp;·&nbsp; Seit 1998
+  <div class="hero-copy fade-up">
+    <p class="hero-kicker">
+      <span>Holzofenpizza</span>
+      <svg class="oven-mark" viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 42C8 24 22 11 40 11s32 13 31 31M4 43q35-2 72 0M14 48q25 1 51 0"/>
+        <path d="M19 41c0-12 9-21 21-21s21 9 21 21M35 12l1 8m9-8-1 8M23 16l5 7m29-7-5 7M14 26l8 5m44-5-8 5M10 36l9 1m51-1-9 1"/>
+        <path fill="currentColor" stroke="none" d="M40 43c-8 0-12-5-8-12 0 3 2 4 3 4-1-6 5-7 4-12 6 4 6 9 5 12 2-1 3-3 3-5 5 7 1 13-7 13Z"/>
+        <path d="M39 42c-3-3 1-5 1-9 3 4 3 6 1 9" stroke="#29160d" fill="#29160d" stroke-width="1"/>
+        <path d="M40 5V1m-9 5-2-4m20 4 2-4"/>
+      </svg>
+      <span>Seit 1998</span>
     </p>
-    <h1 class="font-serif text-brand-cream leading-[0.88] mb-10 fade-up delay-2 hero-title-size">
-      Pizzeria<br><em class="text-italic-custom">am Medienhafen</em>
-    </h1>
-    <div class="flex flex-col sm:flex-row gap-4 fade-up delay-3">
-      <a href="speisekarte/" data-mobile-menu-href="#menu"
-         class="inline-block bg-brand-red hover:bg-red-700 text-white font-sans tracking-widest uppercase text-[11px] px-10 py-4 transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-red-900/40">
-        Zur Speisekarte
-      </a>
-      <a href="#contact"
-         class="hidden md:inline-block border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark font-sans tracking-widest uppercase text-[11px] px-10 py-4 transition-all duration-200 cursor-pointer">
-        Bestellen
-      </a>
-    </div>
+    <h1 id="hero-title">Pizzeria <em>am Medienhafen</em></h1>
+    <a class="button button-menu link-arrow" href="speisekarte/" data-mobile-menu-href="#menu">
+      Zur Speisekarte <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+    </a>
   </div>
-</section>
 
-<!-- ═══════════════  GOOGLE RATING  ═══════════════ -->
-<section class="google-rating-strip" aria-label="Google Bewertung" data-rating-source="manual">
-  <a class="google-rating-strip__link"
-     href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria+am+Medienhafen+Wupperstra%C3%9Fe+14+D%C3%BCsseldorf"
-     target="_blank"
-     rel="noreferrer"
-     aria-label="4,4 von 5 Sternen auf Google. Bewertungen ansehen.">
-    <span class="google-rating-strip__source">
-      <span class="google-rating-strip__eyebrow">Google</span>
-      <span class="google-rating-strip__label">Bewertungen</span>
-    </span>
-
-    <span class="google-rating-strip__rating">
+  <div class="page-width hero-info">
+    <a class="hero-address" href="https://maps.apple.com/?q=Pizzeria+am+Medienhafen,+Wupperstra%C3%9Fe+14,+40219+D%C3%BCsseldorf" target="_blank" rel="noopener noreferrer">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+      </svg>
+      Wupperstraße 14, Düsseldorf
+    </a>
+    <a class="hero-hours" href="#contact">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>
+      </svg>
+      Öffnungszeiten
+    </a>
+    <a class="hero-rating" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria+am+Medienhafen+Wupperstra%C3%9Fe+14+D%C3%BCsseldorf" target="_blank" rel="noopener noreferrer"
+       aria-label="4,4 von 5 Sternen auf Google. Bewertungen ansehen." data-rating-source="manual">
       <strong>4,4</strong>
-      <span class="google-rating-strip__stars" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-        </svg>
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-        </svg>
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-        </svg>
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-        </svg>
-        <svg class="google-rating-strip__partial-star" viewBox="0 0 24 24" focusable="false">
-          <defs>
-            <clipPath id="google-rating-44-clip">
-              <rect width="9.6" height="24"/>
-            </clipPath>
-          </defs>
-          <path class="google-rating-strip__star-outline" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-          <path clip-path="url(#google-rating-44-clip)" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557L3.041 10.385a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-        </svg>
-      </span>
-      <span class="google-rating-strip__out-of">von 5</span>
-    </span>
-
-    <span class="google-rating-strip__cta">
-      <span>Auf Google ansehen</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/>
+      <span class="rating-stars" aria-hidden="true">★★★★★</span>
+      Google
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+    </a>
+    <button hidden type="button" class="media-toggle video-toggle" aria-controls="heroVideo" aria-label="Video abspielen">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+        <path class="play-icon" d="M7 4.5 20 12 7 19.5Z"/>
+        <path class="pause-icon" d="M6 4.5h4v15H6zm8 0h4v15h-4z"/>
       </svg>
-    </span>
-  </a>
-</section>
-
-<!-- ═══════════════  HIGHLIGHTS BAR  ═══════════════ -->
-<div class="bg-brand-surface-2 py-7 border-y border-brand-gold/10">
-  <div class="highlights-bar-grid max-w-5xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-    <div class="flex items-center justify-center gap-4 reveal">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-gold flex-shrink-0">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/>
-      </svg>
-      <div class="text-left">
-        <p class="font-display text-brand-gold text-sm tracking-wider">Holzofen</p>
-        <p class="font-sans text-brand-muted text-xs">Original neapolitanisch</p>
-      </div>
-    </div>
-    <div class="flex items-center justify-center gap-4 sm:border-x border-brand-gold/10 sm:px-6 reveal">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-gold flex-shrink-0">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-      </svg>
-      <div class="text-left">
-        <p class="font-display text-brand-gold text-sm tracking-wider">Frische Zutaten</p>
-        <p class="font-sans text-brand-muted text-xs">Täglich frisch geliefert</p>
-      </div>
-    </div>
-    <div class="flex items-center justify-center gap-4 reveal">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-gold flex-shrink-0">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.499z"/>
-      </svg>
-      <div class="text-left">
-        <p class="font-display text-brand-gold text-sm tracking-wider">25+ Jahre</p>
-        <p class="font-sans text-brand-muted text-xs">Leidenschaft & Tradition</p>
-      </div>
-    </div>
+    </button>
   </div>
-</div>
+</section>
 
 <!-- ═══════════════  SIGNATURE DISH  ═══════════════ -->
-<section class="signature-section relative overflow-hidden">
-  <div class="grid grid-cols-1 md:grid-cols-2">
-    <!-- Signature media panel -->
-    <div class="relative signature-media-min-height">
-      <video
-          class="site-video signature-video absolute inset-0 w-full h-full object-cover object-center"
-          data-autoplay-video
-          data-poster="assets/images/pizza-calzone-medienhafen.webp"
-          muted
-          loop
-          playsinline
-          preload="none"
-        >
+<section class="signature-section" aria-labelledby="calzone-title">
+  <div class="page-width signature-layout">
+    <div class="signature-media">
+      <video id="signatureVideo" class="site-video" aria-label="Calzone auf der Pizzaschaufel am Holzofen"
+             data-autoplay-video data-poster="assets/images/pizza-calzone-medienhafen.webp"
+             muted loop playsinline preload="none">
         <source src="assets/videos/Calzone.mp4" type="video/mp4">
-        Dein Browser unterstützt keine Videos.
-        </video>
-      <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-brand-surface-2 hidden md:block"></div>
-    </div>
-    <!-- Text panel -->
-    <div class="signature-copy bg-brand-surface-2 px-10 lg:px-16 py-20 flex flex-col justify-center reveal">
-      <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-4">Empfehlung des Hauses</p>
-      <h2 class="font-display text-4xl md:text-5xl text-brand-cream mb-5 leading-tight">
-        Pizza<br><span class="text-brand-gold">Calzone</span>
-      </h2>
-      <div class="w-10 h-0.5 bg-gradient-to-r from-brand-gold to-transparent mb-7 draw-line"></div>
-      <p class="font-sans text-brand-muted text-base leading-relaxed mb-6">
-        Tomaten, Käse, Thunfisch, Schinken, Funghi – eine herzhafte Kombination aus dem Holzofen, die den echten Geschmack Italiens auf den Tisch bringt.
-      </p>
-      <p class="font-sans text-brand-gold font-semibold text-2xl mb-8">15,00 €</p>
-      <a href="speisekarte/" data-mobile-menu-href="#menu"
-         class="inline-flex items-center gap-3 border-b border-brand-gold/50 hover:border-brand-gold text-brand-gold font-sans tracking-wider uppercase text-[11px] pb-1 transition-all duration-200 cursor-pointer self-start link-arrow">
-        Alle Gerichte entdecken
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+      </video>
+      <button hidden type="button" class="media-toggle video-toggle" aria-controls="signatureVideo" aria-label="Video abspielen">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+          <path class="play-icon" d="M7 4.5 20 12 7 19.5Z"/>
+          <path class="pause-icon" d="M6 4.5h4v15H6zm8 0h4v15h-4z"/>
         </svg>
+      </button>
+    </div>
+    <div class="signature-copy reveal">
+      <p class="eyebrow">Empfehlung des Hauses</p>
+      <h2 id="calzone-title">Calzone</h2>
+      <p>Wir füllen den Pizzateig mit Tomaten, Käse, Thunfisch, Form-Vorderschinken und Champignons. Dann klappen wir ihn zusammen und schieben ihn in den Holzofen.</p>
+      <p class="dish-price">Nr. 21 <span>15,00 €</span></p>
+      <a class="text-link link-arrow" href="speisekarte/" data-mobile-menu-href="#menu">
+        Alle Gerichte <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
       </a>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════  MENU  ═══════════════════════ -->
-<section id="menu" class="home-menu py-24 lg:py-32 px-6 relative overflow-hidden menu-section-bg">
+<section id="menu" class="home-menu relative overflow-hidden menu-section-bg">
   <div class="absolute inset-0" aria-hidden="true">
     <div class="menu-atmosphere-overlay absolute inset-0"></div>
   </div>
   <div class="max-w-6xl mx-auto relative z-10">
-    <div class="text-center mb-14 reveal">
-      <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-4">Unsere Küche</p>
-      <h2 class="font-display text-4xl md:text-5xl text-brand-cream mb-5">Speisekarte</h2>
-      <p class="font-sans text-brand-muted text-sm leading-relaxed mb-5">Wir bieten keine veganen Gerichte an.</p>
-      <div class="gold-line draw-line"></div>
-      <a class="menu-download mt-5" href="assets/downloads/Sk_Aktuell.pdf" download="Speisekarte-Pizzeria-am-Medienhafen.pdf" type="application/pdf">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Unsere Küche</p>
+      <h2>Speisekarte</h2>
+      <a class="menu-download" href="assets/downloads/Sk_Aktuell.pdf" download="Speisekarte-Pizzeria-am-Medienhafen.pdf" type="application/pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
-        Speisekarte als PDF herunterladen
+        Karte als PDF
       </a>
+      <p class="text-brand-muted text-sm mt-4">Wir bieten keine veganen Gerichte an.</p>
     </div>
 
     <!-- Tabs -->
-    <div class="flex justify-center mb-12 reveal overflow-x-auto pb-1">
-      <div class="flex border border-brand-gold/20 flex-shrink-0" role="tablist" aria-label="Speisekarten-Kategorien">
-        <button id="tab-button-pizzen" type="button" role="tab" aria-selected="true" aria-controls="tab-pizzen" tabindex="0" class="tab-btn active font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="pizzen">Pizzen</button>
-        <button id="tab-button-antipasti" type="button" role="tab" aria-selected="false" aria-controls="tab-antipasti" tabindex="-1" class="tab-btn font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="antipasti">Antipasti</button>
-        <button id="tab-button-insalate" type="button" role="tab" aria-selected="false" aria-controls="tab-insalate" tabindex="-1" class="tab-btn font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="insalate">Insalate</button>
-        <button id="tab-button-pasta" type="button" role="tab" aria-selected="false" aria-controls="tab-pasta" tabindex="-1" class="tab-btn font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="pasta">Pasta</button>
-        <button id="tab-button-getraenke" type="button" role="tab" aria-selected="false" aria-controls="tab-getraenke" tabindex="-1" class="tab-btn font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="getraenke">Getränke</button>
-        <button id="tab-button-allergene" type="button" role="tab" aria-selected="false" aria-controls="tab-allergene" tabindex="-1" class="tab-btn font-sans text-[11px] tracking-widest uppercase px-5 py-3 border-b-2 border-transparent text-brand-muted hover:text-brand-gold transition-all duration-200 cursor-pointer" data-tab="allergene">Allergene</button>
+    <div class="flex justify-center mb-8 reveal">
+      <div class="border border-brand-gold/20" role="tablist" aria-label="Speisekarten-Kategorien">
+        <button id="tab-button-pizzen" type="button" role="tab" aria-selected="true" aria-controls="tab-pizzen" tabindex="0" class="tab-btn active" data-tab="pizzen">Pizzen</button>
+        <button id="tab-button-antipasti" type="button" role="tab" aria-selected="false" aria-controls="tab-antipasti" tabindex="-1" class="tab-btn" data-tab="antipasti">Antipasti</button>
+        <button id="tab-button-insalate" type="button" role="tab" aria-selected="false" aria-controls="tab-insalate" tabindex="-1" class="tab-btn" data-tab="insalate">Insalate</button>
+        <button id="tab-button-pasta" type="button" role="tab" aria-selected="false" aria-controls="tab-pasta" tabindex="-1" class="tab-btn" data-tab="pasta">Pasta</button>
+        <button id="tab-button-getraenke" type="button" role="tab" aria-selected="false" aria-controls="tab-getraenke" tabindex="-1" class="tab-btn" data-tab="getraenke">Getränke</button>
+        <button id="tab-button-allergene" type="button" role="tab" aria-selected="false" aria-controls="tab-allergene" tabindex="-1" class="tab-btn" data-tab="allergene">Allergene</button>
       </div>
     </div>
 
@@ -655,8 +566,9 @@
           <div class="flex items-center gap-2 mb-4"><div class="w-5 h-px bg-brand-gold/40"></div><p class="font-sans text-brand-gold text-[10px] tracking-[0.3em] uppercase whitespace-nowrap">Wein</p><div class="flex-1 h-px bg-brand-gold/10"></div></div>
           <div class="flex items-start justify-between gap-3 py-2.5 border-b border-brand-gold/10"><div><p class="font-serif italic text-brand-cream text-sm">74 · Glas Wein (Rot, Weiß)</p></div><span class="font-sans font-bold text-brand-gold text-xs flex-shrink-0 mt-0.5 whitespace-nowrap">5,00 €</span></div>
         </div>
-        <!-- Alkoholhaltige Biere -->
         <div>
+          <div class="flex items-center gap-2 mb-4"><div class="w-5 h-px bg-brand-gold/40"></div><p class="font-sans text-brand-gold text-[10px] tracking-[0.3em] uppercase whitespace-nowrap">Bier</p><div class="flex-1 h-px bg-brand-gold/10"></div></div>
+          <div class="flex items-start justify-between gap-3 py-2.5 border-b border-brand-gold/10"><div><p class="font-serif italic text-brand-cream text-sm">75 · Gösser Radler</p></div><span class="font-sans font-bold text-brand-gold text-xs flex-shrink-0 mt-0.5 whitespace-nowrap">3,00 €</span></div>
         </div>
       </div>
     </div>
@@ -668,61 +580,70 @@
 </section>
 
 <!-- ═══════════════════════  GALLERY  ═══════════════════════ -->
-<section id="gallery" class="py-24 lg:py-32 px-6 gallery-section-bg">
+<section id="gallery" class="gallery-section-bg">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-14 reveal">
-      <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-4">Eindrücke</p>
-      <h2 class="font-display text-4xl md:text-5xl text-brand-cream mb-5">Galerie</h2>
-      <div class="gold-line draw-line"></div>
+    <div class="section-heading reveal">
+      <p class="eyebrow">Galerie</p>
+      <h2>Bei uns im Hafen</h2>
+      <p class="gallery-intro">Seit 1998 backen wir als Familie in Düsseldorf-Unterbilk Pizza im neapolitanischen Holzofen. Die Zutaten kommen täglich frisch in unsere Küche.</p>
+      <a class="text-link link-arrow" href="about/">Über uns <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 reveal gallery-mobile-carousel">
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/pizzabaecker-holzofen-duesseldorf.webp"
-             alt="Pizzabäcker am traditionellen Holzofen der Pizzeria am Medienhafen in Düsseldorf" width="1250" height="1280" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item col-span-2 row-span-2 rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/pizzeria-am-medienhafen-duesseldorf.webp"
-             alt="Innenansicht der Pizzeria am Medienhafen in Düsseldorf-Unterbilk" width="768" height="1024" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/holzofenpizza-frisch-gebacken-duesseldorf.webp"
-             alt="Frisch gebackene italienische Holzofenpizza in Düsseldorf" width="1400" height="1050" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/italienisches-restaurant-medienhafen-atmosphaere.webp"
-             alt="Atmosphäre im italienischen Restaurant am Düsseldorfer Medienhafen" width="768" height="1024" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/restaurant-medienhafen-detail.webp"
-             alt="Detailaufnahme aus der Pizzeria am Medienhafen in Düsseldorf" width="1050" height="1400" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item mobile-gallery-terasse col-span-2 rounded-sm overflow-hidden aspect-2-1">
-        <img src="assets/images/terrasse-pizzeria-medienhafen.webp"
-             alt="Terrasse der Pizzeria am Medienhafen in Düsseldorf-Unterbilk" width="1050" height="1400" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/italienischer-salat-nicoise-duesseldorf.webp"
-             alt="Frischer italienischer Salat Nicoise mit Ei, Oliven und Kartoffeln" width="1600" height="1305" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/restaurant-medienhafen-aussen-terrasse.webp"
-             alt="Eingang und Terrasse der Pizzeria am Medienhafen" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/terrasse-sitzplaetze-pizzeria-medienhafen.webp"
-             alt="Sitzplätze auf der Terrasse der Pizzeria am Medienhafen" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/spaghetti-basilikum-pasta-duesseldorf.webp"
-             alt="Italienische Spaghetti mit Basilikum in Düsseldorf" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/rucola-tomaten-salat-parmesan.webp"
-             alt="Frischer Rucola-Tomaten-Salat mit Parmesan" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
-      </div>
-      <div class="gallery-item rounded-sm overflow-hidden aspect-1-1">
-        <img src="assets/images/caprese-tomate-mozzarella-basilikum.webp"
-             alt="Italienische Caprese mit Tomate, Mozzarella und Basilikum" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+    <div class="gallery-slider">
+      <button hidden type="button" class="media-toggle gallery-toggle is-playing" aria-controls="gallery-track" aria-label="Bildwechsel pausieren">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+          <path class="play-icon" d="M7 4.5 20 12 7 19.5Z"/>
+          <path class="pause-icon" d="M6 4.5h4v15H6zm8 0h4v15h-4z"/>
+        </svg>
+      </button>
+      <div id="gallery-track" class="gallery-mobile-carousel" role="region" aria-label="Bilder aus der Pizzeria" tabindex="0">
+        <div class="gallery-item">
+          <img src="assets/images/pizzabaecker-holzofen-duesseldorf.webp"
+               alt="Pizzabäcker am traditionellen Holzofen der Pizzeria am Medienhafen in Düsseldorf" width="1250" height="1280" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/pizzeria-am-medienhafen-duesseldorf.webp"
+               alt="Penne mit Tomatensauce und Basilikum" width="768" height="1024" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/holzofenpizza-frisch-gebacken-duesseldorf.webp"
+               alt="Frisch gebackene italienische Holzofenpizza in Düsseldorf" width="1400" height="1050" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/italienisches-restaurant-medienhafen-atmosphaere.webp"
+               alt="Frisch belegte Pizzen vor dem Backen" width="768" height="1024" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/restaurant-medienhafen-detail.webp"
+               alt="Feuer im Holzofen der Pizzeria" width="1050" height="1400" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/terrasse-pizzeria-medienhafen.webp"
+               alt="Terrasse der Pizzeria am Medienhafen in Düsseldorf-Unterbilk" width="1050" height="1400" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/italienischer-salat-nicoise-duesseldorf.webp"
+               alt="Frischer italienischer Salat Nicoise mit Ei, Oliven und Kartoffeln" width="1600" height="1305" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/restaurant-medienhafen-aussen-terrasse.webp"
+               alt="Eingang und Terrasse der Pizzeria am Medienhafen" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/terrasse-sitzplaetze-pizzeria-medienhafen.webp"
+               alt="Sitzplätze auf der Terrasse der Pizzeria am Medienhafen" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/spaghetti-basilikum-pasta-duesseldorf.webp"
+               alt="Italienische Spaghetti mit Basilikum in Düsseldorf" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/rucola-tomaten-salat-parmesan.webp"
+               alt="Frischer Rucola-Tomaten-Salat mit Parmesan" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/caprese-tomate-mozzarella-basilikum.webp"
+               alt="Italienische Caprese mit Tomate, Mozzarella und Basilikum" width="1200" height="1600" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
     <div class="gallery-scroll-indicator" aria-hidden="true"></div>
@@ -730,34 +651,18 @@
 </section>
 
 <!-- ═══════════════════  CONTACT & HOURS  ═══════════════════ -->
-<section id="contact" class="py-24 lg:py-32 px-6 contact-section-bg">
+<section id="contact" class="contact-section-bg">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-14 reveal">
-      <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-4">Besuchen Sie uns</p>
-      <h2 class="font-display text-4xl md:text-5xl text-brand-cream mb-5">Kontakt & Öffnungszeiten</h2>
-      <div class="gold-line draw-line"></div>
+    <div class="section-heading reveal">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Öffnungszeiten &amp; Anfahrt</h2>
     </div>
 
     <div class="contact-layout">
-      <div class="contact-location-col reveal">
-        <figure class="contact-location-photo">
-          <img src="assets/images/restaurant-medienhafen-aussen-terrasse.webp"
-               alt="Außenansicht und Terrasse der Pizzeria am Medienhafen" width="1200" height="1600" loading="lazy" decoding="async">
-        </figure>
-        <div class="mt-6">
-          <p class="font-sans text-brand-gold tracking-[0.25em] uppercase text-[11px] mb-3">Adresse</p>
-          <p class="font-sans text-brand-muted text-sm leading-relaxed">Wupperstraße 14, Medienhafen<br>40219 Düsseldorf</p>
-          <div class="contact-directions">
-            <a href="https://www.openstreetmap.org/?mlat=51.214642&amp;mlon=6.757914#map=17/51.214642/6.757914" target="_blank" rel="noreferrer">Auf OpenStreetMap ansehen</a>
-            <a href="https://maps.apple.com/?q=Pizzeria+am+Medienhafen,+Wupperstra%C3%9Fe+14,+40219+D%C3%BCsseldorf" target="_blank" rel="noreferrer">In Apple Karten öffnen</a>
-          </div>
-        </div>
-      </div>
-
       <!-- Hours + phone -->
       <div class="contact-info-col reveal">
         <div>
-          <p class="font-sans text-brand-gold tracking-[0.25em] uppercase text-[11px] mb-4">Öffnungszeiten</p>
+          <p class="eyebrow">Öffnungszeiten</p>
           <div class="opening-hours-list font-sans text-sm">
             <div class="opening-hours-row">
               <span class="opening-day">Mo – Fr</span>
@@ -774,21 +679,39 @@
           </div>
         </div>
         <div>
-          <p class="font-sans text-brand-gold tracking-[0.25em] uppercase text-[11px] mb-3">Telefon</p>
+          <p class="eyebrow">Telefon</p>
           <a href="tel:+492113033852" class="font-sans font-semibold text-brand-cream hover:text-brand-gold text-xl md:text-2xl tracking-wide transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-gold rounded">+49 211 30 33 852</a>
-          <p class="font-sans text-brand-muted/80 text-sm mt-2">Wir freuen uns auf Ihren Besuch.</p>
+          <p class="font-sans text-brand-muted/80 text-sm mt-2">Für Bestellungen und Reservierungen.</p>
+          <a href="tel:+492113033852"
+             class="button contact-order-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
+            </svg>
+            Telefonisch bestellen
+          </a>
         </div>
       </div>
-    </div>
 
-    <div class="mt-12 text-center reveal">
-      <a href="tel:+492113033852"
-         class="contact-order-cta inline-flex items-center gap-3 bg-brand-red hover:bg-red-700 text-white font-sans tracking-widest uppercase text-[11px] px-12 py-5 transition-all duration-200 cursor-pointer hover:shadow-xl hover:shadow-red-900/30">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
-        </svg>
-        Jetzt Bestellen
-      </a>
+      <!-- Map anchor -->
+      <div class="contact-map-col reveal">
+        <a class="contact-map" href="https://www.openstreetmap.org/?mlat=51.214642&amp;mlon=6.757914#map=17/51.214642/6.757914" target="_blank" rel="noopener noreferrer">
+          <img src="assets/images/standort-medienhafen.svg" width="880" height="550" loading="lazy"
+               alt="Wupperstraße 14 in Düsseldorf auf OpenStreetMap öffnen">
+        </a>
+        <p class="text-brand-muted text-xs mt-2">
+          Kartendaten <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted hover:text-brand-gold transition-colors duration-200">© OpenStreetMap-Mitwirkende</a>
+        </p>
+        <div class="mt-6">
+          <p class="eyebrow">Adresse</p>
+          <p class="font-sans text-brand-muted text-sm leading-relaxed">Wupperstraße 14, Medienhafen<br>40219 Düsseldorf</p>
+          <a href="https://maps.apple.com/?q=Pizzeria+am+Medienhafen,+Wupperstra%C3%9Fe+14,+40219+D%C3%BCsseldorf" target="_blank" rel="noopener noreferrer" class="link-arrow inline-flex items-center gap-2 mt-3 font-sans text-brand-gold hover:text-brand-gold-light text-[11px] tracking-wider uppercase border-b border-brand-gold/40 hover:border-brand-gold pb-1 transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+            In Apple Karten öffnen
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -799,18 +722,14 @@
 <footer class="bg-brand-surface-2 border-t border-brand-gold/10 py-12 px-6">
   <div class="max-w-6xl mx-auto">
     <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-      <div class="text-center md:text-left">
-        <p class="font-display text-brand-gold text-lg tracking-widest">PIZZERIA</p>
-        <p class="font-display text-brand-cream text-[10px] tracking-[0.35em] mt-0.5">AM MEDIENHAFEN</p>
-      </div>
-
+      <a href="#main-content" class="wordmark" aria-label="PAM – Pizzeria am Medienhafen, Startseite">PAM</a>
       <nav aria-label="Footer Navigation">
         <ul class="flex flex-wrap justify-center gap-5 text-[11px] font-sans tracking-widest uppercase text-brand-muted">
           <li><a href="speisekarte/" data-mobile-menu-href="#menu"    class="hover:text-brand-gold transition-colors cursor-pointer">Speisekarte</a></li>
           <li><a href="#gallery" class="hover:text-brand-gold transition-colors cursor-pointer">Galerie</a></li>
           <li><a href="#contact" class="hover:text-brand-gold transition-colors cursor-pointer">Kontakt</a></li>
-          <li><a href="#" id="open-impressum"   class="hover:text-brand-gold transition-colors cursor-pointer">Impressum</a></li>
-          <li><a href="#modal-datenschutz" id="open-datenschutz" class="hover:text-brand-gold transition-colors cursor-pointer">Datenschutz</a></li>
+          <li><a href="#impressum" id="open-impressum"   class="hover:text-brand-gold transition-colors cursor-pointer">Impressum</a></li>
+          <li><a href="#datenschutz" id="open-datenschutz" class="hover:text-brand-gold transition-colors cursor-pointer">Datenschutz</a></li>
         </ul>
       </nav>
 
@@ -825,86 +744,101 @@
 </footer>
 
 <!-- ═══════════  IMPRESSUM MODAL  ═══════════ -->
-<div id="modal-impressum" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-impressum-title" tabindex="-1" hidden>
+<div id="modal-impressum" class="legal-dialog fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="impressum" tabindex="-1">
   <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" id="modal-impressum-backdrop"></div>
   <div class="relative z-10 bg-brand-surface border border-brand-gold/20 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 md:p-12">
-    <button id="modal-impressum-close" type="button" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
+    <a id="modal-impressum-close" href="#open-impressum" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
+    </a>
     <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-3">Rechtliches</p>
-    <h2 id="modal-impressum-title" class="font-display text-3xl text-brand-cream mb-2">Impressum</h2>
+    <h2 id="impressum" class="font-display text-3xl text-brand-cream mb-2">Impressum</h2>
     <div class="w-10 h-0.5 bg-gradient-to-r from-brand-gold to-transparent mb-8"></div>
-    <div class="font-sans text-brand-muted text-sm leading-relaxed space-y-7">
+    <article class="legal-copy">
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h3>
+        <h3>Anbieter gemäß § 5 DDG und § 18 Abs. 1 MStV</h3>
         <p>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Kontakt</h3>
-        <p>Telefon: <a href="tel:+492113033852" class="text-brand-gold hover:text-brand-gold-light transition-colors">+49 (0) 211 · 30 33 852</a><br>E-Mail: <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a></p>
+        <h3>Kontakt</h3>
+        <p>Telefon <a href="tel:+492113033852">0211 30 33 852</a><br>E-Mail <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Zuständige Aufsichtsbehörde</h3>
-        <p>Landeshauptstadt Düsseldorf<br>Ordnungsamt – Gewerbe- und Gaststättenangelegenheiten<br>Worringer Straße 111<br>40210 Düsseldorf<br><a href="https://www.duesseldorf.de/ordnungsamt/gewerbe/gastst" target="_blank" rel="noopener" class="text-brand-gold hover:text-brand-gold-light transition-colors">www.duesseldorf.de/ordnungsamt/gewerbe/gastst</a></p>
+        <h3>Aufsichtsbehörde für das Gaststättengewerbe</h3>
+        <p>Landeshauptstadt Düsseldorf<br>Ordnungsamt – Gewerbeangelegenheiten<br>Worringer Straße 111<br>40210 Düsseldorf</p>
+        <p><a href="https://www.duesseldorf.de/ordnungsamt/gewerbe/gastst" target="_blank" rel="noopener noreferrer">Gaststättenerlaubnisse beim Ordnungsamt Düsseldorf</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Verbraucherstreitbeilegung gemäß § 36 VSBG</h3>
+        <h3>Verbraucherstreitbeilegung nach § 36 VSBG</h3>
         <p>Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">Urheberrecht</h3>
-        <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+        <h3>Urheberrecht und Lizenzen</h3>
+        <p>Für die Nutzung unserer Texte, Fotos und Videos außerhalb der gesetzlichen Erlaubnisse ist die Zustimmung der Rechteinhaber erforderlich.</p>
+        <p>Die Standortkarte beruht auf Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende (ODbL)</a>. Für die Schriften gelten die SIL Open Font Licenses von <a href="assets/fonts/bodonimoda-OFL.txt">Bodoni Moda</a> und <a href="assets/fonts/jost-OFL.txt">Jost</a>.</p>
       </div>
-    </div>
+    </article>
   </div>
 </div>
 
 <!-- ═══════════  DATENSCHUTZ MODAL  ═══════════ -->
-<div id="modal-datenschutz" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="modal-datenschutz-title" tabindex="-1" hidden>
+<div id="modal-datenschutz" class="legal-dialog fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-labelledby="datenschutz" tabindex="-1">
   <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" id="modal-datenschutz-backdrop"></div>
   <div class="relative z-10 bg-brand-surface border border-brand-gold/20 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 md:p-12">
-    <button id="modal-datenschutz-close" type="button" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
+    <a id="modal-datenschutz-close" href="#open-datenschutz" aria-label="Schließen" class="absolute top-4 right-4 text-brand-muted hover:text-brand-gold transition-colors cursor-pointer">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
+    </a>
     <p class="font-sans text-brand-gold tracking-[0.3em] uppercase text-xs mb-3">Rechtliches</p>
-    <h2 id="modal-datenschutz-title" class="font-display text-3xl text-brand-cream mb-2">Datenschutzerklärung</h2>
+    <h2 id="datenschutz" class="font-display text-3xl text-brand-cream mb-2">Datenschutzerklärung</h2>
     <div class="w-10 h-0.5 bg-gradient-to-r from-brand-gold to-transparent mb-8"></div>
-    <div class="font-sans text-brand-muted text-sm leading-relaxed space-y-7">
+    <article class="legal-copy">
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">1. Verantwortlicher</h3>
-        <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br><br>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf<br>Telefon: <a href="tel:+492113033852" class="text-brand-gold hover:text-brand-gold-light transition-colors">+49 (0) 211 · 30 33 852</a><br>E-Mail: <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a></p>
+        <h3>1. Wer ist verantwortlich?</h3>
+        <p>Reza Talebi<br>Pizzeria am Medienhafen<br>Wupperstraße 14<br>40219 Düsseldorf</p>
+        <p>Telefon <a href="tel:+492113033852">0211 30 33 852</a><br>E-Mail <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a></p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">2. Aufruf der Website und PDF-Download</h3>
-        <p>Sie können diese Website und die Speisekarte ohne Anmeldung nutzen. Wir verwenden auf diesen Seiten keine Analyse- oder Tracking-Dienste, setzen keine Cookies und speichern keine Informationen im lokalen Browserspeicher. Die Schriftdateien und die PDF-Speisekarte werden über dieselbe Domain ausgeliefert wie die Webseiten. Wir erfassen den Download nicht gesondert und treffen keine automatisierten Entscheidungen einschließlich Profiling.</p>
+        <h3>2. Besuch der Website und Speisekarte</h3>
+        <p>Sie können die Seiten ohne Anmeldung besuchen und die Speisekarte als PDF herunterladen. Wir liefern auch Schriften, Bilder, Videos und die Standortkarte über unsere eigene Domain aus. Wir zählen PDF-Downloads nicht gesondert.</p>
+        <p>Die Website setzt keine Cookies und speichert Ihre Auswahl in der Galerie oder bei den Videos nicht dauerhaft im Browser. Wir verwenden keine Analyse- oder Trackingdienste und treffen keine automatisierten Entscheidungen einschließlich Profiling.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">3. Hosting über GitHub Pages</h3>
-        <p>Wir stellen diese Website über GitHub Pages bereit. Empfänger der beim Abruf übermittelten Daten ist GitHub (GitHub, Inc., USA, beziehungsweise GitHub B.V., Niederlande). Beim Aufruf einer Seite oder Datei erhält GitHub technisch erforderliche Verbindungsdaten, darunter die IP-Adresse, die angeforderte Ressource und Angaben zum Browser. GitHub protokolliert und speichert nach eigenen Angaben die IP-Adresse zu Sicherheitszwecken.</p>
-        <p class="mt-2">Rechtsgrundlage für die Bereitstellung durch uns ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website. Für die Aufbewahrung der Protokolle nennt GitHub keine feste Frist für GitHub Pages. Laut GitHub richtet sich die Dauer nach dem Zweck der Verarbeitung sowie nach rechtlichen Pflichten. Wir haben keinen Zugriff auf diese Protokolle.</p>
-        <p class="mt-2">GitHub kann Daten in den USA und weiteren Ländern verarbeiten. GitHub nennt für Übermittlungen in die USA das EU–US Data Privacy Framework (Art. 45 DSGVO) und für Übermittlungen in Länder ohne Angemessenheitsbeschluss grundsätzlich die EU-Standardvertragsklauseln (Art. 46 DSGVO). Weitere Informationen finden Sie in den <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Hinweise zu GitHub Pages</a> und in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Datenschutzerklärung von GitHub</a>.</p>
+        <h3>3. Bereitstellung über GitHub Pages</h3>
+        <p>Wenn Sie eine Seite oder Datei abrufen, erhält unser Hostinganbieter GitHub (GitHub B.V., Niederlande, bzw. GitHub, Inc., USA) Ihre IP-Adresse und technische Anfragedaten wie den Dateipfad, den Zeitpunkt und Angaben zum Browser. An der Auslieferung können Dienstleister für die Inhaltsverteilung beteiligt sein. Ohne die erforderlichen Verbindungsdaten kann der Server die angefragten Inhalte nicht senden.</p>
+        <p>Unser berechtigtes Interesse ist es, die Website zuverlässig bereitzustellen und Missbrauch abzuwehren (Art. 6 Abs. 1 Buchst. f DSGVO). <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a> protokolliert IP-Adressen zur Sicherheit. GitHub veröffentlicht dafür keine feste Löschfrist. Maßgeblich sind insbesondere der Sicherheitszweck und gesetzliche Pflichten. Wir haben keinen Zugriff auf diese Protokolle.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">4. Kontakt per Telefon oder E-Mail</h3>
-        <p>Wenn Sie uns anrufen oder eine E-Mail schreiben, verarbeiten wir die von Ihnen mitgeteilten Angaben, etwa Namen, Kontaktdaten und Inhalt Ihrer Anfrage. Wir nutzen diese Daten, um Ihre Anfrage zu beantworten und gegebenenfalls Ihre Reservierung oder Bestellung zu bearbeiten. Für vertragliche und vorvertragliche Anfragen gilt Art. 6 Abs. 1 lit. b DSGVO. Bei sonstigen Anfragen ist die Bearbeitung auf Grundlage unseres berechtigten Interesses an der Kommunikation mit Ihnen nach Art. 6 Abs. 1 lit. f DSGVO zulässig.</p>
-        <p class="mt-2">E-Mails an die angegebene Adresse empfängt unser E-Mail-Anbieter Yahoo International Limited mit Sitz in Irland. Informationen zur Verarbeitung durch Yahoo und zu dessen internationalen Übermittlungen finden Sie in den <a href="https://legal.yahoo.com/ie/en/yahoo/privacy/" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Datenschutzhinweise von Yahoo</a>. Ihre Angaben sind freiwillig. Für eine Antwort oder die Bearbeitung Ihrer Anfrage benötigen wir die dafür erforderlichen Kontakt- und Auftragsdaten.</p>
-        <p class="mt-2">Wir löschen Kontaktdaten und Nachrichten, wenn die Anfrage erledigt ist und die Daten für die Abwicklung oder zur Geltendmachung oder Abwehr von Ansprüchen nicht mehr erforderlich sind. Gesetzliche Aufbewahrungspflichten gehen vor (Art. 6 Abs. 1 lit. c DSGVO).</p>
+        <h3>4. Anfragen, Bestellungen und Reservierungen</h3>
+        <p>Wenn Sie anrufen oder uns schreiben, verarbeiten wir Ihre Angaben, etwa Ihren Namen, Ihre Telefonnummer oder E-Mail-Adresse, den Inhalt Ihrer Nachricht und gegebenenfalls Ihre Bestellung oder den Reservierungstermin. Telefonanbieter vermitteln Anrufe. Unser E-Mail-Anbieter <a href="https://legal.yahoo.com/ie/de/yahoo/privacy/index.html" target="_blank" rel="noopener noreferrer">Yahoo International Limited</a>, Dublin, Irland, verarbeitet die Adressen und Inhalte von E-Mails für die Zustellung und Speicherung.</p>
+        <p>Für die Anbahnung und Durchführung eines Vertrags, etwa bei einer Bestellung, gilt Art. 6 Abs. 1 Buchst. b DSGVO. Sonstige Anfragen beantworten wir aufgrund unseres berechtigten Interesses an der Kommunikation mit unseren Gästen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+        <p>Es besteht keine allgemeine Pflicht zur Kontaktaufnahme. Ohne die für Ihr Anliegen nötigen Angaben können wir Ihnen unter Umständen nicht antworten oder Ihre Bestellung bzw. Reservierung nicht ausführen.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">5. Externe Links</h3>
-        <p>Die Google-Bewertungen sowie die Kartenangebote sind als externe Links eingebunden. Beim Öffnen eines Links verarbeitet der jeweilige Anbieter Daten in eigener Verantwortung. Wir unterdrücken die Übermittlung der Adresse dieser Website als Referrer. Die Datenschutzhinweise finden Sie bei <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Google</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">OpenStreetMap</a> und <a href="https://www.apple.com/de/legal/privacy/data/de/apple-maps/" target="_blank" rel="noreferrer" class="text-brand-gold hover:text-brand-gold-light transition-colors">Apple Karten</a>.</p>
+        <h3>5. Wie lange bewahren wir Ihre Angaben auf?</h3>
+        <p>Wir löschen Anfragen, wenn sie abschließend bearbeitet sind und wir die Angaben nicht mehr für die Abwicklung benötigen. Soweit Daten zur Geltendmachung oder Abwehr konkreter Rechtsansprüche erforderlich sind, bewahren wir sie für diesen Zweck bis zu dessen Wegfall auf (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+        <p>Für gesetzlich aufbewahrungspflichtige Unterlagen gilt Art. 6 Abs. 1 Buchst. c DSGVO in Verbindung mit § 147 AO und gegebenenfalls § 257 HGB. Die Frist beträgt für Handels- und Geschäftsbriefe in der Regel sechs Jahre und für Buchungsbelege acht Jahre. Sie beginnt mit Ablauf des Kalenderjahres, in dem wir den Brief erhalten oder versandt haben oder der Beleg entstanden ist.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">6. Ihre Rechte</h3>
-        <p>Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO). Zur Ausübung Ihrer Rechte genügt eine Nachricht an <a href="mailto:rezatalebi44@yahoo.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">rezatalebi44@yahoo.de</a>.</p>
-        <p class="mt-2"><strong class="text-brand-cream">Widerspruchsrecht nach Art. 21 DSGVO.</strong> Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO Widerspruch einlegen.</p>
+        <h3>6. Verarbeitung außerhalb des Europäischen Wirtschaftsraums</h3>
+        <p>GitHub und Yahoo können Daten auch in den USA und anderen Drittländern verarbeiten. Bei einem Angemessenheitsbeschluss der EU-Kommission gilt Art. 45 DSGVO. Für die USA erfasst dieser Beschluss nur teilnehmende Unternehmen im EU–US Data Privacy Framework. GitHub gibt an, daran teilzunehmen.</p>
+        <p>Für Übermittlungen ohne Angemessenheitsbeschluss nennen die Anbieter insbesondere die <a href="https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj/deu" target="_blank" rel="noopener noreferrer">EU-Standardvertragsklauseln</a> nach Art. 46 DSGVO. Informationen zu den Garantien und den Möglichkeiten, eine Kopie zu erhalten, finden Sie bei <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> und <a href="https://legal.yahoo.com/ie/de/yahoo/privacy/transferfaqs/index.html" target="_blank" rel="noopener noreferrer">Yahoo</a>. Sie können sich dazu auch an uns wenden.</p>
       </div>
       <div>
-        <h3 class="font-sans text-brand-cream text-[10px] tracking-widest uppercase mb-2">7. Beschwerderecht</h3>
-        <p>Sie haben gemäß Art. 77 DSGVO das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Für Nordrhein-Westfalen:<br><br>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>Kavalleriestraße 2–4<br>40213 Düsseldorf<br>E-Mail: <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-gold hover:text-brand-gold-light transition-colors">poststelle@ldi.nrw.de</a><br><a href="https://www.ldi.nrw.de/" target="_blank" rel="noopener" class="text-brand-gold hover:text-brand-gold-light transition-colors">www.ldi.nrw.de</a></p>
+        <h3>7. Externe Links</h3>
+        <p>Wenn Sie einen externen Link öffnen, etwa zu OpenStreetMap, Apple Karten oder den Google-Bewertungen, ruft Ihr Browser das jeweilige Angebot auf. Der Anbieter erhält dann unter anderem Ihre IP-Adresse und verarbeitet die Daten in eigener Verantwortung. Die verlinkten Seiten erhalten dabei von uns keine verweisende Seitenadresse.</p>
       </div>
-      <p class="font-sans text-brand-muted text-xs">Stand November 2026</p>
-    </div>
+      <div class="legal-objection">
+        <h3>8. Ihr Widerspruchsrecht nach Art. 21 DSGVO</h3>
+        <p>Sie können einer Verarbeitung auf Grundlage berechtigter Interessen jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Wenden Sie sich dafür beispielsweise an <a href="mailto:rezatalebi44@yahoo.de">rezatalebi44@yahoo.de</a>.</p>
+        <p>Wir beenden die betreffende Verarbeitung, außer wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder wir benötigen die Daten für die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+      </div>
+      <div>
+        <h3>9. Weitere Rechte und Beschwerden</h3>
+        <p>Sie können unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen (Art. 15 bis 18 und 20 DSGVO). Sie erreichen uns über die Kontaktdaten in Abschnitt 1.</p>
+        <p>Sie können sich nach Art. 77 DSGVO bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem Wohnort, Ihrem Arbeitsplatz oder dem Ort des vermuteten Verstoßes.</p>
+        <p>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>Postfach 20 04 44<br>40102 Düsseldorf<br><a href="https://www.ldi.nrw.de/kontakt" target="_blank" rel="noopener noreferrer">Kontakt und Beschwerdeformular der LDI NRW</a></p>
+      </div>
+      <p class="text-xs">Stand Dezember 2026</p>
+    </article>
   </div>
 </div>
 
@@ -915,13 +849,6 @@
     <path d="M19 30L32 17l13 13" />
   </svg>
 </button>
-
-<!-- ═══════════  MOBILE FLOATING CTA  ═══════════ -->
-<a href="tel:+492113033852" id="mobile-cta-fab" class="mobile-cta-fab md:hidden" aria-label="Jetzt anrufen">
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z"/>
-  </svg>
-</a>
 
 </body>
 </html>
